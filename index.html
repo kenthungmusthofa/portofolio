@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08161f" />
+  <title>Haikal Fadhili — Web Developer &amp; UI Crafter</title>
+  <meta
+    name="description"
+    content="Portofolio Haikal Fadhili — Web Developer & UI Crafter. Perancang antarmuka Liquid Glass dan Seorang Mahasigma di sebuah tempat di jogja."
+  />
+
+  <!-- Inisialisasi tema, atmosfer, dan karakter kaca sebelum render agar bebas kedip -->
+  <script>
+    (function () {
+      const root = document.documentElement;
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem("hf-tampilan") || "{}") || {};
+      } catch (_) {}
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const tema = saved.tema === "terang" || saved.tema === "gelap" ? saved.tema : (sysDark ? "gelap" : "terang");
+      const latar = ["lautan", "hutan", "senja", "malam"].includes(saved.latar) ? saved.latar : "lautan";
+      const ua = navigator.userAgent || "";
+      const isChromium = (Boolean(window.chrome) || /Chrome\/|Chromium\/|CriOS\/|Edg\//.test(ua)) && !/Firefox\/|FxiOS\//.test(ua);
+      const canRefract = typeof CSS !== "undefined" && CSS.supports && CSS.supports("backdrop-filter", "url(#refraksi)") && isChromium;
+      const lowPower = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+                       (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
+      if (lowPower) root.dataset.ringan = "ya";
+      const pilihanKaca = ["otomatis", "clear", "frosted", "blur"].includes(saved.kaca) ? saved.kaca : "otomatis";
+      const kacaAktif = pilihanKaca === "otomatis" ? (lowPower ? "blur" : (canRefract ? "clear" : "blur")) : pilihanKaca;
+      root.dataset.tema = tema;
+      root.dataset.latar = latar;
+      root.dataset.kaca = kacaAktif;
+      root.dataset.refraksi = canRefract && !(lowPower && pilihanKaca === "otomatis") ? "ya" : "tidak";
+      if (saved.gerak === "jeda") root.dataset.gerak = "jeda";
+    })();
+  </script>
+
+  <!-- Tipografi Editorial: Plus Jakarta Sans & JetBrains Mono dengan fallback system-ui -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip" href="#utama">Langsung ke isi utama</a>
+
+  <!-- Filter SVG Refraksi Optik Liquid Glass (selaras dengan ekosistem Pencatat Keuangan) & Kumpulan Simbol Ikon -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="refraksi" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="11" result="riak" />
+        <feGaussianBlur in="riak" stdDeviation="3" result="riak-halus" />
+        <feFlood flood-color="#808080" x="9%" y="14%" width="82%" height="72%" result="tengah" />
+        <feGaussianBlur in="tengah" stdDeviation="9" x="0" y="0" width="100%" height="100%" result="tengah-lembut" />
+        <feComposite in="tengah-lembut" in2="riak-halus" operator="over" result="peta" />
+        <feDisplacementMap in="SourceGraphic" in2="peta" scale="46" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Ukiran garis gelombang halus khas ekosistem desain -->
+      <symbol id="gelombang" viewBox="0 0 360 220">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M-20 180 C 60 120, 130 210, 210 130 S 310 40, 390 85" />
+          <path d="M-20 192 C 66 132, 136 218, 216 140 S 314 52, 390 98" opacity=".82" />
+          <path d="M-20 204 C 72 144, 142 226, 222 150 S 318 64, 390 111" opacity=".64" />
+          <path d="M-20 216 C 78 156, 148 234, 228 160 S 322 76, 390 124" opacity=".46" />
+          <path d="M-20 168 C 54 108, 124 202, 204 120 S 306 28, 390 72" opacity=".7" />
+          <path d="M-20 156 C 48 96, 118 194, 198 110 S 302 16, 390 59" opacity=".48" />
+        </g>
+      </symbol>
+
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" />
+        </g>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />
+      </symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 1.9 4.9L18.8 9.8l-4.9 1.9L12 16.6l-1.9-4.9-4.9-1.9 4.9-1.9L12 3Zm6.5 12 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1ZM5.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </g>
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16.5l9 5 9-5" />
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="12" height="12" rx="2.5" />
+          <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+          <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+        </g>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6.2v5.3c0 4.8 3.2 8.7 7.5 9.8 4.3-1.1 7.5-5 7.5-9.8V6.2L12 3Zm-2.6 9.2 1.8 1.8 3.6-3.7" />
+      </symbol>
+      <symbol id="i-desktop" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="12.5" rx="2.4" />
+          <path d="M8.5 20h7M12 16.5V20" />
+        </g>
+      </symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" />
+          <path d="M10.5 18h3" />
+        </g>
+      </symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="11" height="11" rx="2.2" />
+          <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+        </g>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <path d="m4 7 8 6 8-6" />
+        </g>
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m21 3-9.5 18-2.8-7.7L1 10.5 21 3Zm0 0L8.7 13.3" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8" r="3.8" />
+          <path d="M5 19.5c1.6-3.1 4.1-4.5 7-4.5s5.4 1.4 7 4.5" />
+        </g>
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4l2 2.2h6.6a2.2 2.2 0 0 1 2.2 2.2v7.9a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2Z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Filamen Progres Scroll -->
+  <div class="scroll-filament" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Latar Atmosfer Hidup: Mesh Gradien + 6 Blob Cahaya + 7 Bentuk Refraksi Geometris Berkedalaman -->
+  <div class="atmosfer" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="blob b5"></span>
+    <span class="blob b6"></span>
+
+    <div class="parallax-layer" data-depth="0.06">
+      <span class="bentuk s1"></span>
+      <span class="bentuk s2"></span>
+      <span class="bentuk s4"></span>
+    </div>
+    <div class="parallax-layer" data-depth="-0.045">
+      <span class="bentuk s3"></span>
+      <span class="bentuk s5"></span>
+      <span class="bentuk s6"></span>
+      <span class="bentuk s7"></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ================= FLOATING CAPSULE NAVBAR ================= -->
+    <div class="top-shell" id="topShell">
+      <header class="top glass" id="navbar">
+        <a class="brand" href="#beranda" aria-label="Haikal Fadhili — Kembali ke Beranda">
+          <img src="./assets/favicon.svg" width="36" height="36" alt="" />
+          <span class="brand-text">Haikal Fadhili<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="desktop-nav" id="desktopNav" aria-label="Navigasi utama" style="--jumlah: 4">
+          <span class="nav-indikator" aria-hidden="true"></span>
+          <a class="nav-link" href="#tentang" data-sec="tentang"><span>Tentang</span></a>
+          <a class="nav-link" href="#karya" data-sec="karya"><span>Karya</span></a>
+          <a class="nav-link" href="#keahlian" data-sec="keahlian"><span>Keahlian</span></a>
+          <a class="nav-link" href="#kontak" data-sec="kontak"><span>Kontak</span></a>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" class="cmd-pill" id="cmdTriggerBtn" title="Pencarian &amp; Aksi Cepat (Ctrl+K)">
+            <svg class="ikon" aria-hidden="true"><use href="#i-search" /></svg>
+            <span class="cmd-pill-label">Cari</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn studio-btn"
+            id="studioToggleBtn"
+            aria-label="Kustomisasi Gaya Kaca &amp; Atmosfer"
+            aria-expanded="false"
+            aria-controls="studioPopover"
+            title="Kustomisasi Liquid Glass &amp; Atmosfer"
+          >
+            <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn theme"
+            id="themeQuickBtn"
+            aria-label="Ganti tema terang atau gelap"
+            title="Ganti tema terang / gelap"
+          >
+            <svg class="ikon ikon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="ikon ikon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Popover Studio Liquid Glass Live (sejajar dengan header agar backdrop-filter merefraksi latar secara murni) -->
+      <section
+        class="studio-popover glass"
+        id="studioPopover"
+        aria-label="Studio Tampilan Liquid Glass"
+        hidden
+      >
+        <div class="studio-head">
+          <div>
+            <strong>Studio Liquid Glass</strong>
+            <small id="info-kaca">Aktif: mendeteksi kemampuan kaca...</small>
+          </div>
+          <button type="button" class="icon-btn studio-close" id="studioCloseBtn" aria-label="Tutup panel tampilan">
+            <svg class="ikon" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-label">Mode cahaya</span>
+          <div class="segmen studio-segmen" style="--jumlah: 3" role="radiogroup" aria-label="Mode cahaya">
+            <span class="segmen-indikator" aria-hidden="true"></span>
+            <label class="segmen-item">
+              <input type="radio" name="hf-tema" value="otomatis" />
+              <span>Otomatis</span>
+            </label>
+            <label class="segmen-item">
+              <input type="radio" name="hf-tema" value="terang" />
+              <span>Terang</span>
+            </label>
+            <label class="segmen-item">
+              <input type="radio" name="hf-tema" value="gelap" />
+              <span>Gelap</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-label">Karakter kaca</span>
+          <div class="studio-tiles glass-mode-tiles" role="radiogroup" aria-label="Karakter kaca">
+            <label class="tile-mini">
+              <input type="radio" name="hf-kaca" value="otomatis" checked />
+              <span class="tile-box">
+                <strong>Otomatis</strong>
+                <small>Clear bila didukung</small>
+              </span>
+            </label>
+            <label class="tile-mini">
+              <input type="radio" name="hf-kaca" value="clear" />
+              <span class="tile-box">
+                <strong>Clear</strong>
+                <small>Refraksi tepi optik</small>
+              </span>
+            </label>
+            <label class="tile-mini">
+              <input type="radio" name="hf-kaca" value="frosted" />
+              <span class="tile-box">
+                <strong>Frosted</strong>
+                <small>Buram berbutir halus</small>
+              </span>
+            </label>
+            <label class="tile-mini">
+              <input type="radio" name="hf-kaca" value="blur" />
+              <span class="tile-box">
+                <strong>Blur</strong>
+                <small>Lembut bernuansa hangat</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <span class="studio-label">Atmosfer latar</span>
+          <div class="atmo-pills" role="radiogroup" aria-label="Atmosfer latar">
+            <label class="atmo-choice">
+              <input type="radio" name="hf-latar" value="lautan" checked />
+              <span><i class="swatch sw-lautan"></i>Lautan</span>
+            </label>
+            <label class="atmo-choice">
+              <input type="radio" name="hf-latar" value="hutan" />
+              <span><i class="swatch sw-hutan"></i>Hutan</span>
+            </label>
+            <label class="atmo-choice">
+              <input type="radio" name="hf-latar" value="senja" />
+              <span><i class="swatch sw-senja"></i>Senja</span>
+            </label>
+            <label class="atmo-choice">
+              <input type="radio" name="hf-latar" value="malam" />
+              <span><i class="swatch sw-malam"></i>Malam</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <main id="utama" tabindex="-1">
+      <!-- ================= HERO SECTION ================= -->
+      <section class="hero" id="beranda">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="status-pill glass-chip">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span>Terbuka untuk kolaborasi &amp; pengembangan produk web</span>
+            </div>
+
+            <p class="editorial-kicker">PORTOFOLIO PRIBADI &middot; REKAYASA WEB &amp; ANTARMUKA</p>
+
+            <h1 class="hero-title">
+              <span class="hero-first">Haikal</span>
+              <span class="hero-last">Fadhili.</span>
+            </h1>
+
+            <p class="hero-role" aria-live="polite">
+              <span class="mono-prompt" aria-hidden="true">&gt;_</span>
+              <span id="typingRole">Web Developer &amp; UI Crafter</span>
+              <span class="typing-caret" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-lead">
+              Merancang pengalaman web yang jernih, taktil, dan tangguh—memadukan kedalaman optik
+              <strong>Liquid Glass</strong>, gerak berfisika alami, serta arsitektur kode murni yang
+              cepat tanpa ketergantungan berlebih.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#karya" class="btn primary">
+                <span>Jelajahi Karya</span>
+                <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+              <a href="#kontak" class="btn">
+                <span>Hubungi Saya</span>
+              </a>
+              <button type="button" class="btn ghost-pill" id="heroStudioTrigger">
+                <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+                <span>Uji Material Kaca</span>
+              </button>
+            </div>
+
+            <dl class="signature-strip">
+              <div>
+                <dt>Disiplin Utama</dt>
+                <dd>Web App &amp; UI Engineering</dd>
+              </div>
+              <div>
+                <dt>Bahasa Desain</dt>
+                <dd>Liquid Glass &amp; Spring Motion</dd>
+              </div>
+              <div>
+                <dt>Ekosistem Kode</dt>
+                <dd>
+                  <a href="https://github.com/kenthungmusthofa" target="_blank" rel="noopener noreferrer" class="inline-accent">
+                    @kenthungmusthofa &nearr;
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Kartu Creator Pass Liquid Glass 3D Interaktif dengan Fisika Tali Verlet -->
+          <div class="hero-stage-col reveal">
+            <div class="lanyard-stage" id="lanyardStage" aria-label="Kartu identitas kaca 3D interaktif Haikal Fadhili">
+              <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="glassStrapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(143, 223, 238, 0.25)" />
+                    <stop offset="50%" stop-color="rgba(255, 255, 255, 0.65)" />
+                    <stop offset="100%" stop-color="rgba(143, 223, 238, 0.25)" />
+                  </linearGradient>
+                </defs>
+                <path class="lanyard-path-shadow" id="lanyardPathShadow" d="" />
+                <path class="lanyard-path-body" id="lanyardPathBody" d="" />
+                <path class="lanyard-path-accent" id="lanyardPathAccent" d="" />
+              </svg>
+
+              <div class="lanyard-rig" id="lanyardRig">
+                <div class="lanyard-clasp" aria-hidden="true">
+                  <span class="clasp-ring"></span>
+                  <span class="clasp-body"></span>
+                </div>
+
+                <div class="id-card glass" id="idCard" tabindex="0" role="button" aria-pressed="false" aria-label="Kartu Creator Pass Haikal Fadhili — tarik untuk mengayun atau klik untuk melihat foto perubahan">
+                  <svg class="id-card-waves" aria-hidden="true"><use href="#gelombang" /></svg>
+                  <div class="id-card-orb orb-a" aria-hidden="true"></div>
+                  <div class="id-card-orb orb-b" aria-hidden="true"></div>
+                  <div class="id-card-glare" id="idCardGlare" aria-hidden="true"></div>
+
+                  <div class="id-card-top">
+                    <div class="id-card-slot" aria-hidden="true"></div>
+                    <div class="id-card-meta">
+                      <span class="id-pass-badge">
+                        <span class="pass-dot" aria-hidden="true"></span>
+                        <span id="idPassLabel">CREATOR PASS</span>
+                      </span>
+                      <span class="id-serial" id="idSerialLabel">HF // 01</span>
+                    </div>
+                  </div>
+
+                  <!-- Potret Interaktif Haikal Fadhili + Lapisan Foto Perubahan -->
+                  <div class="id-card-photo-wrap" id="idCardPhotoWrap">
+                    <img
+                      src="./assets/haikal-photo.jpg"
+                      alt="Foto Haikal Fadhili"
+                      class="id-card-photo id-photo-base"
+                      data-profile-photo
+                      width="768"
+                      height="1024"
+                      draggable="false"
+                    />
+                    <div class="id-photo-alter-layer" id="idPhotoAlterLayer" aria-hidden="true">
+                      <img
+                        src="./assets/haikal-perubahan.jpg"
+                        alt=""
+                        class="id-card-photo id-photo-alter"
+                        data-alter-photo
+                        width="768"
+                        height="1024"
+                        draggable="false"
+                      />
+                    </div>
+                    <span class="id-photo-hint" id="idPhotoHint">
+                      <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+                      <span id="idPhotoHintText">Klik: Ubah</span>
+                    </span>
+                  </div>
+
+                  <div class="id-card-bottom">
+                    <div class="id-name">HAIKAL <span>FADHILI</span></div>
+                    <div class="id-role">WEB DEVELOPER &amp; UI CRAFTER</div>
+                    <div class="id-chips">
+                      <span>Liquid Glass</span>
+                      <span>@kenthungmusthofa</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="stage-caption">Tarik kartu untuk ayunan tali &middot; Sorot atau klik kartu untuk mode perubahan foto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 01 / TENTANG & FILOSOFI ================= -->
+      <section class="section" id="tentang">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span class="mono-num">01</span> Tentang &amp; Pendekatan</p>
+          <h2 class="section-title">Kejernihan Optik yang Melayani Fungsi</h2>
+        </div>
+
+        <div class="about-layout">
+          <!-- Lensa Optik Interaktif: Potret Asli <-> Foto Perubahan Alter Ego -->
+          <div class="lens-card glass reveal">
+            <div
+              class="lens-stage"
+              id="lensStage"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Potret interaktif Haikal Fadhili — arahkan kursor atau klik untuk melihat efek perubahan foto"
+            >
+              <!-- Layer Dasar: Foto Asli Haikal Fadhili -->
+              <div class="lens-layer lens-surface">
+                <img
+                  src="./assets/haikal-photo.jpg"
+                  alt="Potret Haikal Fadhili"
+                  class="lens-photo"
+                  data-profile-photo
+                  width="768"
+                  height="1024"
+                  loading="eager"
+                  draggable="false"
+                />
+                <div class="lens-vignette" aria-hidden="true"></div>
+
+                <div class="lens-hud-top">
+                  <div class="surface-badge">HAIKAL FADHILI &middot; POTRET ASLI</div>
+                </div>
+
+                <div class="surface-foot">
+                  <span>Haikal Fadhili</span>
+                  <span>Sorot kursor / klik untuk perubahan &rarr;</span>
+                </div>
+              </div>
+
+              <!-- Layer Atas (Terungkap oleh Lensa Kursor / Klik): Foto Perubahan Alter Ego -->
+              <div class="lens-layer lens-blueprint" id="lensBlueprint" aria-hidden="true">
+                <img
+                  src="./assets/haikal-perubahan.jpg"
+                  alt=""
+                  class="lens-photo"
+                  data-alter-photo
+                  width="768"
+                  height="1024"
+                  loading="eager"
+                  draggable="false"
+                />
+                <div class="lens-vignette lens-vignette-alter" aria-hidden="true"></div>
+
+                <div class="lens-hud-top">
+                  <div class="surface-badge bp-badge">ALTER EGO &middot; MODE PERUBAHAN</div>
+                </div>
+
+                <div class="surface-foot bp-foot">
+                  <span>Symbiote Alter Ego</span>
+                  <span>Klik lagi untuk kembali ke foto asli</span>
+                </div>
+              </div>
+
+              <!-- Tombol Kapsul Cepat Ubah Wujud (Ramah Layar Sentuh & Desktop) -->
+              <button
+                type="button"
+                class="lens-toggle-pill"
+                id="lensToggleBtn"
+                aria-label="Ubah wujud foto Haikal Fadhili"
+              >
+                <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+                <span id="lensToggleLabel">Ubah Wujud</span>
+              </button>
+
+              <!-- Cincin Pembesar Kaca Mengikuti Kursor -->
+              <div class="lens-loupe" id="lensRing" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Narasi & Pilar Kerajinan -->
+          <div class="about-narrative">
+            <article class="narrative-card glass reveal">
+              <p>
+                Saya <strong>Haikal Fadhili</strong>, seorang pengembang web dan perancang antarmuka yang
+                senang menjembatani detail visual tingkat tinggi dengan rekayasa perangkat lunak yang bersih.
+              </p>
+              <p>
+                Bagi saya, estetika seperti <strong>Liquid Glass</strong> bukan sekadar hiasan permukaan,
+                melainkan cara menata hierarki ruang, cahaya, dan fokus—sekaligus tetap disiplin menjaga
+                kecepatan muat instan, ketahanan pemakaian <em>offline</em>, serta aksesibilitas di berbagai
+                kondisi perangkat.
+              </p>
+            </article>
+
+            <div class="craft-pillars">
+              <article class="pillar-card glass reveal">
+                <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+                <div>
+                  <h3>Kedalaman Material Berlapis</h3>
+                  <p>Refraksi tepi SVG, bingkai spekular 1px terarah, dan sorotan cahaya mengikuti kursor tanpa membebani keterbacaan teks.</p>
+                </div>
+              </article>
+
+              <article class="pillar-card glass reveal">
+                <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-cpu" /></svg></span>
+                <div>
+                  <h3>Ringan &amp; Adaptif Perangkat</h3>
+                  <p>Mendeteksi kapabilitas browser serta perangkat hemat daya secara otomatis agar animasi dan kejernihan selalu optimal.</p>
+                </div>
+              </article>
+
+              <article class="pillar-card glass reveal">
+                <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                <div>
+                  <h3>Privasi Lokal &amp; Tahan Offline</h3>
+                  <p>Merancang aplikasi yang menyimpan data langsung di perangkat pengguna dengan mekanisme cadangan tervalidasi dan siap tanpa sinyal.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 / KARYA UNGGULAN & PROYEK ================= -->
+      <section class="section" id="karya">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span class="mono-num">02</span> Karya Unggulan</p>
+          <h2 class="section-title">Produk Langsung di Ekosistem Liquid Glass</h2>
+        </div>
+
+        <!-- FEATURED PROJECT SHOWCASE: PENCATAT KEUANGAN -->
+        <article class="featured-showcase reveal" id="featuredProject">
+          <div class="featured-grid">
+            <!-- Kolom Kiri: Panel Kaca Deskripsi Faktual & Kapabilitas Asli -->
+            <div class="featured-info glass">
+              <div class="featured-badges">
+                <span class="pill-badge live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Aplikasi Langsung &middot; PWA
+                </span>
+                <span class="pill-badge">Offline-First</span>
+                <span class="pill-badge">Vanilla ES Modules</span>
+              </div>
+
+              <h3 class="featured-title">Pencatat Keuangan</h3>
+
+              <p class="featured-desc">
+                Aplikasi web progresif pencatat pemasukan dan pengeluaran Rupiah harian dengan sistem desain
+                <strong>Liquid Glass</strong>. Berjalan sepenuhnya di browser perangkat sendiri tanpa akun
+                maupun pengiriman data ke server eksternal, serta tetap berfungsi penuh saat <em>offline</em>.
+              </p>
+
+              <!-- Daftar Kapabilitas Asli (Interaktif: klik untuk mengganti tampilan pratinjau langsung!) -->
+              <div class="capability-list" role="tablist" aria-label="Fitur utama Pencatat Keuangan">
+                <button
+                  type="button"
+                  class="cap-item active"
+                  data-preview-view="hari-ini"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="cap-num">01</span>
+                  <span class="cap-body">
+                    <strong>Ringkasan Hari Ini &amp; Batas Harian</strong>
+                    <small>Saldo saat ini real-time, grafik batang 7 hari terakhir, grafik donat kategori bulanan, serta meter sisa jatah harian.</small>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="cap-item"
+                  data-preview-view="riwayat"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="cap-num">02</span>
+                  <span class="cap-body">
+                    <strong>Riwayat &amp; Penyaringan Instan</strong>
+                    <small>Filter pil jenis transaksi (Semua, Pemasukan, Pengeluaran), pencarian keterangan, saringan bulan-tahun, dan subtotal harian.</small>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="cap-item"
+                  data-preview-view="pengaturan"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="cap-num">03</span>
+                  <span class="cap-body">
+                    <strong>Kustomisasi 3 Gaya Kaca &amp; 4 Atmosfer</strong>
+                    <small>Pratinjau langsung kaca Clear (refraksi SVG), Frosted, atau Blur dengan latar Lautan, Hutan, Senja, dan Malam + cadangan JSON.</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="tech-pills" aria-label="Teknologi Pencatat Keuangan">
+                <span>HTML5</span>
+                <span>CSS3 Liquid Glass</span>
+                <span>SVG Refraction</span>
+                <span>Vanilla ES Modules</span>
+                <span>Service Worker PWA</span>
+                <span>Web Locks API</span>
+              </div>
+
+              <div class="featured-actions">
+                <a
+                  href="https://pencatatkeuangan.pages.dev/#/hari-ini"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn primary"
+                >
+                  <span>Buka Aplikasi</span>
+                  <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn"
+                  data-open-project="pencatat-keuangan"
+                >
+                  <span>Detail Arsitektur</span>
+                </button>
+                <a
+                  href="https://github.com/kenthungmusthofa/pencatatkeuangan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn icon-label-btn"
+                  aria-label="Repositori GitHub Pencatat Keuangan"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-github" /></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Mockup Perangkat & Browser Liquid Glass Melayang + Pratinjau Interaktif -->
+            <div class="featured-stage">
+              <div class="mockup-toolbar glass">
+                <div class="segmen preview-tabs" style="--jumlah: 4" role="tablist" aria-label="Pilih tampilan pratinjau aplikasi">
+                  <span class="segmen-indikator" id="previewTabIndicator" aria-hidden="true"></span>
+                  <button type="button" class="seg-btn active" data-view="hari-ini" role="tab" aria-selected="true">
+                    Hari Ini
+                  </button>
+                  <button type="button" class="seg-btn" data-view="riwayat" role="tab" aria-selected="false">
+                    Riwayat
+                  </button>
+                  <button type="button" class="seg-btn" data-view="pengaturan" role="tab" aria-selected="false">
+                    Pengaturan
+                  </button>
+                  <button type="button" class="seg-btn" data-view="mobile" role="tab" aria-selected="false">
+                    Mode HP
+                  </button>
+                </div>
+
+                <div class="mockup-tools-right">
+                  <button
+                    type="button"
+                    class="mini-tool-btn"
+                    id="previewThemeBtn"
+                    title="Ganti tema tangkapan layar (Terang / Gelap)"
+                    aria-label="Ganti tema pratinjau Terang atau Gelap"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-sun" /></svg>
+                    <span id="previewThemeLabel">Gelap</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-tool-btn"
+                    id="previewZoomBtn"
+                    title="Perbesar tangkapan layar asli"
+                    aria-label="Perbesar pratinjau"
+                  >
+                    <svg class="ikon" aria-hidden="true"><use href="#i-zoom" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panggung Melayang dengan Kemiringan 3D Halus -->
+              <div class="mockup-float-wrap" id="mockupFloatWrap">
+                <div class="mockup-tilt-stage" id="mockupTiltStage">
+                <!-- Bingkai Browser Desktop Liquid Glass -->
+                <div class="browser-mockup glass" id="browserMockup">
+                  <div class="browser-bar">
+                    <div class="window-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <a
+                      href="https://pencatatkeuangan.pages.dev/#/hari-ini"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="browser-url"
+                      id="mockupUrlLink"
+                      title="Buka halaman ini di tab baru"
+                    >
+                      <span class="url-lock" aria-hidden="true">&#9679;</span>
+                      <span id="mockupUrlText">pencatatkeuangan.pages.dev/#/hari-ini</span>
+                      <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+                    </a>
+                  </div>
+
+                  <div class="browser-screen" id="browserScreen">
+                    <img
+                      src="./assets/previews/pencatat-keuangan-dark.png"
+                      alt="Tangkapan layar asli aplikasi Pencatat Keuangan pada tampilan Hari Ini"
+                      id="featuredDesktopImg"
+                      width="1424"
+                      height="900"
+                    />
+                  </div>
+                </div>
+
+                <!-- Bingkai Smartphone Liquid Glass (Tampil penuh saat Mode HP dipilih, atau melayang di sudut saat Desktop) -->
+                <div class="phone-mockup glass is-companion" id="phoneMockup">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-screen">
+                    <img
+                      src="./assets/previews/pencatat-keuangan-mobile-dark.png"
+                      alt="Tangkapan layar asli tampilan mobile Pencatat Keuangan dengan navigasi kapsul bawah"
+                      id="featuredMobileImg"
+                      width="585"
+                      height="1266"
+                    />
+                  </div>
+                </div>
+                </div>
+              </div>
+
+              <p class="mockup-caption" id="mockupCaption">
+                Tangkapan layar asli dari <code>pencatatkeuangan.pages.dev/#/hari-ini</code> &mdash; klik tab di atas atau perangkat HP di sudut untuk menjelajahi tampilan.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================= SLOT PROYEK TAMBAHAN (SIAP DIEDIT) ================= -->
+        <!--
+          PETUNJUK EDIT PROYEK TAMBAHAN:
+          Kamu bisa mengganti judul, kategori, deskripsi, teknologi, dan tautan proyek baru
+          langsung melalui objek PORTFOLIO_CONFIG.additionalProjects di bagian atas script.js!
+        -->
+        <div class="more-projects-header reveal">
+          <div>
+            <p class="section-kicker">Arsip &amp; Eksplorasi</p>
+            <h3 class="subsection-title">Ruang Proyek Berikutnya</h3>
+          </div>
+
+          <div class="segmen project-filter" style="--jumlah: 4" role="tablist" aria-label="Filter kategori proyek">
+            <span class="segmen-indikator" id="projectFilterIndicator" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-filter="webapp" role="tab" aria-selected="false">Aplikasi Web</button>
+            <button type="button" class="filter-btn" data-filter="ui" role="tab" aria-selected="false">Eksperimen UI</button>
+            <button type="button" class="filter-btn" data-filter="oss" role="tab" aria-selected="false">Open Source</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="additionalProjectsGrid" aria-live="polite">
+          <!-- Dirender secara dinamis dari PORTFOLIO_CONFIG.additionalProjects di script.js agar sangat mudah diedit dari satu tempat -->
+        </div>
+      </section>
+
+      <!-- ================= 03 / KEAHLIAN & PERANGKAT KERJA ================= -->
+      <section class="section" id="keahlian">
+        <div class="section-head reveal">
+          <p class="section-kicker"><span class="mono-num">03</span> Keahlian &amp; Kerajinan</p>
+          <h2 class="section-title">Fondasi Teknis di Balik Antarmuka</h2>
+        </div>
+
+        <div class="skills-bento">
+          <article class="skill-panel glass reveal">
+            <div class="skill-panel-top">
+              <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg></span>
+              <div>
+                <h3>Sistem Visual &amp; Antarmuka</h3>
+                <small>Merancang permukaan kaca, tipografi responsif, dan transisi pegas</small>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span>Semantic HTML5</span>
+              <span>Modern CSS3</span>
+              <span>Liquid Glass UI</span>
+              <span>SVG Optical Filters</span>
+              <span>CSS Grid &amp; Fluid Clamp</span>
+              <span>View Transitions API</span>
+              <span>Spring Micro-Interactions</span>
+              <span>WCAG AA Accessibility</span>
+            </div>
+          </article>
+
+          <article class="skill-panel glass reveal">
+            <div class="skill-panel-top">
+              <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-cpu" /></svg></span>
+              <div>
+                <h3>Rekayasa Aplikasi Web</h3>
+                <small>Membangun logika modular yang tangguh, cepat, dan bebas ketergantungan</small>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span>JavaScript (ES Modules)</span>
+              <span>TypeScript</span>
+              <span>Progressive Web Apps (PWA)</span>
+              <span>Service Worker Offline</span>
+              <span>Web Locks &amp; Storage API</span>
+              <span>Validasi Skema JSON</span>
+              <span>REST API Integration</span>
+            </div>
+          </article>
+
+          <article class="skill-panel glass reveal">
+            <div class="skill-panel-top">
+              <span class="pillar-icon"><svg class="ikon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+              <div>
+                <h3>Ekosistem &amp; Pengiriman</h3>
+                <small>Pengujian mandiri, optimasi performa perangkat, dan publikasi modern</small>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span>Git &amp; GitHub</span>
+              <span>Cloudflare Pages</span>
+              <span>GitHub Pages</span>
+              <span>Chrome DevTools Profiling</span>
+              <span>Responsive Mobile-First</span>
+              <span>Zero-Build Architecture</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= 04 / KONTAK & KOLABORASI ================= -->
+      <section class="section" id="kontak">
+        <div class="contact-showcase glass reveal">
+          <svg class="contact-waves" aria-hidden="true"><use href="#gelombang" /></svg>
+
+          <div class="contact-grid">
+            <div class="contact-copy">
+              <p class="section-kicker"><span class="mono-num">04</span> Kontak &amp; Kolaborasi</p>
+              <h2 class="section-title">Mari Merancang Sesuatu yang Jernih &amp; Berkesan</h2>
+              <p class="contact-lead">
+                Tertarik berdiskusi mengenai pembuatan aplikasi web, eksplorasi antarmuka interaktif,
+                atau kolaborasi proyek? Kirimkan pesan singkat atau hubungi melalui kanal di bawah ini.
+              </p>
+
+              <!-- Baris Salin Email Instan (Mudah diganti di PORTFOLIO_CONFIG script.js) -->
+              <div class="email-capsule">
+                <div class="email-meta">
+                  <svg class="ikon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <code id="contactEmailText">halo@haikalfadhili.dev</code>
+                </div>
+                <button type="button" class="btn primary btn-compact" id="copyEmailBtn">
+                  <svg class="ikon" aria-hidden="true"><use href="#i-copy" /></svg>
+                  <span id="copyEmailLabel">Salin Email</span>
+                </button>
+              </div>
+
+              <div class="social-row" id="socialLinksRow">
+                <a
+                  href="https://github.com/kenthungmusthofa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn social-btn"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-github" /></svg>
+                  <span>GitHub (@kenthungmusthofa)</span>
+                </a>
+                <a
+                  href="https://pencatatkeuangan.pages.dev/#/hari-ini"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn social-btn"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+                  <span>Pencatat Keuangan Live</span>
+                </a>
+                <a
+                  href="mailto:halo@haikalfadhili.dev"
+                  id="directMailLink"
+                  class="btn social-btn"
+                >
+                  <svg class="ikon" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <span>Kirim Email</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Formulir Pesan Cepat -->
+            <form class="contact-form" id="quickContactForm">
+              <h3>Kirim Pesan Cepat</h3>
+              <label class="field-group">
+                <span>Nama Anda</span>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="name"
+                  placeholder="Contoh: Raka Pratama"
+                  required
+                  maxlength="80"
+                  autocomplete="name"
+                />
+              </label>
+
+              <label class="field-group">
+                <span>Topik atau Ide Proyek</span>
+                <textarea
+                  id="senderMessage"
+                  name="message"
+                  rows="3"
+                  placeholder="Ceritakan singkat proyek, kolaborasi, atau pertanyaan Anda..."
+                  required
+                  maxlength="500"
+                ></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary full-btn">
+                  <svg class="ikon" aria-hidden="true"><use href="#i-send" /></svg>
+                  <span id="contactSubmitLabel">Siapkan Pesan Email</span>
+                </button>
+              </div>
+              <small class="form-hint" id="contactFormHint">
+                Membuka aplikasi email atau WhatsApp sesuai konfigurasi kontak pada <code>PORTFOLIO_CONFIG</code>.
+              </small>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="foot">
+      <div class="foot-left">
+        <span>&copy; <span id="yearNow"></span> <strong>Haikal Fadhili</strong>. Dirancang dalam ekosistem Liquid Glass.</span>
+      </div>
+      <div class="foot-right">
+        <button type="button" class="gerak-btn" id="toggleMotionBtn">Jeda animasi latar</button>
+        <a href="#beranda" class="top-jump">
+          <span>Ke atas</span>
+          <svg class="ikon" aria-hidden="true"><use href="#i-up" /></svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MOBILE FLOATING CAPSULE DOCK ================= -->
+  <nav class="bottom-nav glass" id="mobileNav" aria-label="Navigasi seluler" style="--jumlah: 4">
+    <span class="nav-indikator" aria-hidden="true"></span>
+    <a class="mobile-link" href="#tentang" data-sec="tentang">
+      <svg class="ikon" aria-hidden="true"><use href="#i-user" /></svg>
+      <span>Tentang</span>
+    </a>
+    <a class="mobile-link" href="#karya" data-sec="karya">
+      <svg class="ikon" aria-hidden="true"><use href="#i-folder" /></svg>
+      <span>Karya</span>
+    </a>
+    <a class="mobile-link" href="#keahlian" data-sec="keahlian">
+      <svg class="ikon" aria-hidden="true"><use href="#i-layers" /></svg>
+      <span>Keahlian</span>
+    </a>
+    <a class="mobile-link" href="#kontak" data-sec="kontak">
+      <svg class="ikon" aria-hidden="true"><use href="#i-mail" /></svg>
+      <span>Kontak</span>
+    </a>
+  </nav>
+
+  <!-- ================= MODAL DETAIL PROYEK (LIQUID GLASS) ================= -->
+  <div
+    class="overlay-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-sheet glass">
+      <div class="modal-top">
+        <span class="pill-badge" id="modalBadge">Aplikasi Web</span>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Tutup detail proyek">
+          <svg class="ikon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle">Judul Proyek</h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-block">
+        <h4>Kapabilitas &amp; Sorotan Teknis</h4>
+        <ul class="modal-list" id="modalFeatures"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h4>Teknologi</h4>
+        <div class="tech-pills" id="modalTech"></div>
+      </div>
+
+      <div class="modal-actions">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn primary"
+          id="modalPrimaryLink"
+        >
+          <span id="modalPrimaryLabel">Buka Aplikasi</span>
+          <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+        </a>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+          id="modalRepoLink"
+          hidden
+        >
+          <svg class="ikon" aria-hidden="true"><use href="#i-github" /></svg>
+          <span>Repositori</span>
+        </a>
+        <button type="button" class="btn" id="modalCloseSecondary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX TANGKAPAN LAYAR ASLI ================= -->
+  <div
+    class="overlay-backdrop"
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Pratinjau ukuran penuh Pencatat Keuangan"
+  >
+    <div class="lightbox-sheet glass">
+      <div class="lightbox-top">
+        <span id="lightboxCaption">Pencatat Keuangan — Pratinjau Langsung</span>
+        <div class="lightbox-actions">
+          <a
+            href="https://pencatatkeuangan.pages.dev/#/hari-ini"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary btn-compact"
+          >
+            <span>Buka Aplikasi</span>
+            <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+          </a>
+          <button type="button" class="icon-btn" id="lightboxCloseBtn" aria-label="Tutup pratinjau penuh">
+            <svg class="ikon" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img src="./assets/previews/pencatat-keuangan-dark.png" alt="Pratinjau penuh Pencatat Keuangan" id="lightboxImg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMMAND PALETTE (CTRL + K) ================= -->
+  <div
+    class="overlay-backdrop"
+    id="cmdBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Pencarian cepat portofolio"
+  >
+    <div class="cmd-dialog glass">
+      <div class="cmd-search-bar">
+        <svg class="ikon" aria-hidden="true"><use href="#i-search" /></svg>
+        <input
+          type="text"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="Cari proyek, ganti gaya kaca, atmosfer, atau lompat ke bagian..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Pilih</span>
+        <span><kbd>Enter</kbd> Jalankan</span>
+        <span><kbd>Esc</kbd> Tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ASISTEN AI LOKAL HAIKAL (LIQUID GLASS CHAT) ================= -->
+  <button
+    type="button"
+    class="ai-launcher glass"
+    id="aiLauncher"
+    aria-label="Buka Asisten Interaktif Haikal Fadhili"
+    aria-expanded="false"
+  >
+    <span class="ai-dot" aria-hidden="true"></span>
+    <svg class="ikon" aria-hidden="true"><use href="#i-sparkles" /></svg>
+    <span class="ai-launcher-text">Tanya Haikal AI</span>
+  </button>
+
+  <section
+    class="ai-panel glass"
+    id="aiPanel"
+    aria-hidden="true"
+    aria-label="Asisten Interaktif Haikal Fadhili"
+  >
+    <header class="ai-head">
+      <div class="ai-brand">
+        <div class="ai-avatar" aria-hidden="true">HF</div>
+        <div>
+          <h3>Asisten Haikal</h3>
+          <p><span class="ai-online-dot"></span> 100% Lokal &middot; Instan &amp; Privat</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="aiCloseBtn" aria-label="Tutup jendela asisten">
+        <svg class="ikon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </header>
+
+    <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+
+    <div class="ai-chips" id="aiChips" aria-label="Pertanyaan cepat">
+      <button type="button" class="ai-chip" data-q="Ceritakan tentang aplikasi Pencatat Keuangan">Pencatat Keuangan</button>
+      <button type="button" class="ai-chip" data-q="Ceritakan tentang studio template KacaCarousel">KacaCarousel</button>
+      <button type="button" class="ai-chip" data-q="Bagaimana cara kerja efek Liquid Glass ini?">Rahasia Liquid Glass</button>
+      <button type="button" class="ai-chip" data-q="Teknologi apa saja yang dikuasai Haikal?">Keahlian &amp; Stack</button>
+      <button type="button" class="ai-chip" data-q="Bagaimana cara menghubungi Haikal?">Kontak &amp; Kolaborasi</button>
+    </div>
+
+    <form class="ai-form" id="aiForm">
+      <input
+        type="text"
+        id="aiInput"
+        placeholder="Tanya tentang Haikal, Pencatat Keuangan, atau kaca..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn primary ai-send-btn" aria-label="Kirim pertanyaan">
+        <svg class="ikon" aria-hidden="true"><use href="#i-send" /></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Toast Kapsul Melayang -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

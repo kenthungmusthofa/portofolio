@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="hfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ea6bc"/>
+      <stop offset="52%" stop-color="#146378"/>
+      <stop offset="100%" stop-color="#0d394c"/>
+    </linearGradient>
+    <linearGradient id="hfRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8fdfee" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="hfGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#bfeff8" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#hfBg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="17.5" fill="none" stroke="url(#hfRim)" stroke-width="1.2"/>
+  <circle cx="48" cy="15" r="11" fill="#8fdfee" opacity="0.22"/>
+  <!-- Monogram HF artistik berlapis prisma kaca -->
+  <path d="M17 18v28M30 18v28M17 32h13" fill="none" stroke="url(#hfGlass)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 46V23a5 5 0 0 1 5-5h6M38 32h9" fill="none" stroke="#8fdfee" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
