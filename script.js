@@ -11,11 +11,11 @@ const PORTFOLIO_CONFIG = {
   profile: {
     name: "Haikal Fadhili",
     roles: [
-      "Web Developer & UI Crafter",
-      "Perancang Antarmuka Liquid Glass",
-      "Pembuat Aplikasi Web Offline-First",
+      "Web Developer & UI Designer",
+      "Frontend Developer",
+      "Pembuat Aplikasi Web",
     ],
-    email: "halo@haikalfadhili.dev", // Ganti dengan alamat email aktif Anda
+    email: "haikalfadhili86@gmail.com", // Ganti dengan alamat email aktif Anda
     whatsappNumber: "", // Isi format internasional tanpa '+' (contoh: "6281234567890") jika ingin kirim form via WA
     githubUrl: "https://github.com/kenthungmusthofa",
     photoUrl: "./assets/haikal-photo.jpg", // Foto utama Haikal
@@ -24,22 +24,21 @@ const PORTFOLIO_CONFIG = {
 
   featuredProject: {
     id: "pencatat-keuangan",
-    badge: "Aplikasi Web Unggulan · Offline-First PWA",
+    badge: "Proyek Utama · Aplikasi Web (PWA)",
     title: "Pencatat Keuangan",
     desc:
-      "Aplikasi web progresif (PWA) pencatat pemasukan dan pengeluaran Rupiah harian dengan sistem desain Liquid Glass. Dirancang tanpa ketergantungan library eksternal menggunakan Vanilla ES Modules, menyimpan buku transaksi v2 secara aman di perangkat pengguna sendiri, dan bekerja penuh secara offline.",
+      "Aplikasi pencatat pemasukan dan pengeluaran harian dalam Rupiah yang saya bangun agar ringan dan praktis dipakai sehari-hari. Tidak membutuhkan registrasi akun, seluruh data tersimpan langsung di perangkat pengguna, bisa dipasang ke layar utama HP layaknya aplikasi native, dan tetap berjalan penuh saat offline.",
     features: [
-      "Dashboard Hari Ini (#/hari-ini): menampilkan saldo saat ini secara real-time, grafik batang pengeluaran 7 hari terakhir, metrik pemasukan & pengeluaran harian, meter sisa jatah harian berwarna adaptif, serta grafik donat ringkasan kategori bulanan.",
-      "Riwayat & Penyaringan Instan (#/riwayat): pencarian keterangan transaksi langsung di sisi klien, filter kapsul Semua/Pemasukan/Pengeluaran, filter bulan & tahun, serta pengelompokan kronologis lengkap dengan subtotal bersih harian.",
-      "Sistem Desain Liquid Glass (#/pengaturan): mendukung 3 karakter kaca (Clear dengan refraksi tepi SVG feDisplacementMap, Frosted bertekstur butiran halus, dan Blur bernuansa hangat) serta 4 atmosfer latar (Lautan, Hutan, Senja, Malam) dalam mode terang dan gelap.",
-      "Keandalan Penyimpanan Lokal & Cadangan JSON: dilindungi Web Locks API dan pemeriksaan revisi terhadap konflik multi-tab, Service Worker cache-first untuk pemakaian offline, serta ekspor/impor cadangan JSON tervalidasi hingga 5 MiB.",
+      "Ringkasan Hari Ini: melihat saldo terkini secara langsung, grafik pengeluaran 7 hari terakhir, pembagian kategori bulanan, serta indikator sisa jatah belanja harian.",
+      "Riwayat & Pencarian Cepat: mencari transaksi berdasarkan catatan, menyaring pemasukan atau pengeluaran per bulan dan tahun, lengkap dengan subtotal harian.",
+      "Kustomisasi Tampilan: mendukung mode terang/gelap, 3 pilihan gaya kaca (Clear, Frosted, Blur), serta 4 suasana warna latar (Lautan, Hutan, Senja, Malam).",
+      "Penyimpanan Aman & Cadangan Data: aman dibuka di beberapa tab sekaligus berkat Web Locks API, mendukung mode offline lewat Service Worker, serta dilengkapi fitur ekspor/impor file cadangan JSON.",
     ],
     tech: [
       "HTML5",
-      "CSS3 Liquid Glass",
-      "SVG Optical Refraction",
-      "Vanilla ES Modules",
-      "Offline Service Worker",
+      "CSS3",
+      "JavaScript ES Modules",
+      "PWA & Service Worker",
       "Web Locks API",
     ],
     liveUrl: "https://pencatatkeuangan.pages.dev/#/hari-ini",
@@ -47,78 +46,75 @@ const PORTFOLIO_CONFIG = {
     repoUrl: "https://github.com/kenthungmusthofa/pencatatkeuangan",
   },
 
-  // SLOT PROYEK TAMBAHAN — Silakan ubah atau tambahkan proyek baru Anda di sini
+  // Daftar proyek lainnya
   additionalProjects: [
     {
       id: "hapus-latar",
-      category: "webapp",
-      slotLabel: "PROYEK 01 · APLIKASI WEB",
-      codeHint: "AI lokal · flood fill · PNG transparan",
-      badge: "Aplikasi Web · Hapus Latar Gambar",
-      title: "HapusLatar — Remove Background",
+      category: "foto",
+      slotLabel: "01 · FOTO & AI",
+      codeHint: "AI di browser · tanpa upload · PNG transparan",
+      badge: "Foto & Desain · Penghapus Latar",
+      title: "HapusLatar — Penghapus Latar Foto",
       summary:
-        "Penghapus latar belakang foto yang minimalis dengan dua opsi: Hapus Cerdas berbasis AI dan Latar Warna Polos. Semua proses berjalan 100% di browser tanpa unggah ke server.",
+        "Menghapus background foto langsung di browser dengan pilihan mode AI otomatis untuk foto kompleks dan mode warna polos untuk pas foto atau foto produk.",
       desc:
-        "Aplikasi web minimalis untuk menghapus latar belakang gambar dengan dua opsi saja: Hapus Cerdas (AI segmentasi RMBG-1.4 yang dijalankan lokal via Transformers.js/ONNX) untuk latar kompleks, dan Latar Warna Polos (flood fill dari tepi dengan toleransi) untuk foto produk atau pas foto. Antarmuka sengaja dibuat sangat ringkas: hanya sakelar mode, Ganti Gambar, dan Unduh PNG.",
+        "Aplikasi web sederhana untuk menghapus latar belakang gambar tanpa perlu mengunggah foto ke server mana pun. Tersedia dua mode: Hapus Cerdas menggunakan model AI RMBG-1.4 yang dijalankan langsung di browser, serta Latar Warna Polos yang cepat untuk pas foto atau foto produk berlatar satu warna.",
       features: [
-        "Hapus Cerdas: model AI RMBG-1.4 (versi terkuantisasi ±44 MB) diunduh sekali lalu di-cache browser, memisahkan orang, produk, maupun hewan dari latar kompleks secara otomatis.",
-        "Latar Warna Polos: warna latar terdeteksi otomatis dari tepi gambar, bisa dipilih ulang dengan sekali klik, dan dilengkapi slider toleransi plus tepi halus anti-halo.",
-        "Flood fill dimulai dari tepi gambar sehingga warna serupa di dalam objek tetap aman tidak ikut terhapus.",
-        "Pembanding sebelum/sesudah dengan garis geser, pola papan catur transparan, tempel gambar langsung (Ctrl+V), seret & lepas, serta unduh PNG transparan.",
-        "Privasi penuh: gambar tidak pernah meninggalkan perangkat pengguna; tema dan atmosfer otomatis mengikuti pengaturan Liquid Glass di portofolio.",
+        "Mode Hapus Cerdas (AI): menggunakan model segmentasi RMBG-1.4 di browser untuk memisahkan objek orang, produk, atau hewan dari latar yang ramai.",
+        "Mode Latar Warna Polos: mendeteksi warna tepi gambar secara otomatis dengan pengaturan toleransi dan penghalus tepi agar potongan tetap rapi.",
+        "Aman untuk Warna Serupa: penghapusan warna polos bekerja dari tepi luar sehingga warna senada di bagian dalam objek tidak ikut hilang.",
+        "Pratinjau Sebelum/Sesudah: dilengkapi penggeser perbandingan, tempel gambar langsung (Ctrl+V), drag & drop, dan unduh hasil PNG transparan.",
+        "Privasi Terjaga: seluruh pemrosesan dilakukan di perangkat pengguna sehingga foto pribadi tidak pernah dikirim ke server luar.",
       ],
-      tech: ["Transformers.js", "ONNX Runtime Web", "Canvas API", "Vanilla JS", "Liquid Glass UI"],
+      tech: ["Transformers.js", "ONNX Runtime Web", "Canvas API", "Vanilla JS"],
       liveUrl: "https://hapuslatar.pages.dev/",
       liveLabel: "Buka HapusLatar",
       repoUrl: "https://github.com/kenthungmusthofa/remove-bg",
     },
     {
       id: "kaca-carousel",
-      category: "webapp",
-      slotLabel: "PROYEK 02 · APLIKASI WEB",
-      codeHint: "8 template · seamless split · Canvas PNG",
-      badge: "Aplikasi Web · Studio Template Carousel",
-      title: "KacaCarousel — Studio Template Carousel",
+      category: "foto",
+      slotLabel: "02 · STUDIO DESAIN",
+      codeHint: "8 template · geser & zoom · ekspor PNG 1080p",
+      badge: "Foto & Desain · Studio Carousel",
+      title: "KacaCarousel — Studio Carousel Foto",
       summary:
-        "Studio pembuat carousel foto interaktif dengan 8 template siap pakai (3 template 4 foto, 2 template 5 foto, dan 3 template 6 foto), lengkap dengan editor geser/zoom foto, filter warna, tipografi, dan ekspor PNG 1080p.",
+        "Alat pembuat slide carousel Instagram dengan 8 pilihan tata letak (4, 5, dan 6 foto), lengkap dengan pengaturan posisi foto, warna, teks, dan unduh PNG 1080p.",
       desc:
-        "Aplikasi web studio desain carousel foto berbasis Canvas 2D dalam ekosistem Liquid Glass. Menyediakan total 8 tata letak terkurasi—mulai dari sambungan panorama lintas slide (seamless split), bingkai polaroid kaca, pita sinematik 35mm, hingga grid Bento—di mana pengguna cukup memasukkan foto, menggeser fokus langsung di kanvas, menyunting teks maupun warna, lalu mengunduh slide PNG resolusi tinggi tanpa unggah ke server.",
+        "Studio desain carousel foto berbasis Canvas 2D untuk menyusun postingan multi-slide yang menyambung rapi. Pengguna cukup memilih satu dari 8 template, memasukkan foto, menggeser atau memperbesar fokus langsung di kanvas, menyesuaikan warna dan judul, lalu mengunduh hasilnya dalam resolusi 1080p.",
       features: [
-        "8 Template Terkurasi: 3 template 4 foto (Editorial Panorama, Kaca Polaroid, Majalah Minimalis), 2 template 5 foto (Pita Sinematik, Mosaik Asimetris), dan 3 template 6 foto (Bento Kaca, Galeri Menyambung, Lookbook Editorial).",
-        "Pengeditan Langsung di Kanvas: unggah foto sekaligus (batch), seret & lepas per slot, tempel Ctrl+V, geser posisi foto langsung dengan mouse/sentuhan (drag-to-pan), scroll untuk zoom, putar 90°, cerminkan, serta tukar urutan foto.",
-        "Kontrol Warna, Tipografi & Tema Kanvas: 5 preset rona foto + slider kecerahan/kontras/saturasi, 6 palet latar kanvas + pemilih warna kustom, 3 karakter tipografi, serta opsi rasio Potret 4:5 (1080×1350) dan Persegi 1:1 (1080×1080).",
-        "Mode Pratinjau Ganda & Ekspor Fleksibel: beralih instan antara mode Geser Slide dan Panorama Utuh Menyambung; unduh seluruh slide otomatis, per slide aktif, atau satu gambar panorama panjang.",
-        "100% Lokal & Selaras Ekosistem: diproses murni di browser perangkat pengguna dan tersinkronisasi penuh dengan pengaturan tema, atmosfer, serta karakter Liquid Glass portofolio.",
+        "8 Pilihan Tata Letak: mencakup 3 template 4 foto, 2 template 5 foto, dan 3 template 6 foto—mulai dari gaya panorama menyambung, bingkai polaroid, pita film, hingga grid Bento.",
+        "Edit Langsung di Kanvas: unggah banyak foto sekaligus, geser posisi foto dengan mouse atau sentuhan, zoom, putar, cerminkan, dan tukar urutan foto dengan mudah.",
+        "Pengaturan Warna & Tipografi: tersedia preset filter foto, pilihan warna latar kanvas, gaya huruf, serta ukuran Potret 4:5 (1080×1350) atau Persegi 1:1 (1080×1080).",
+        "Unduh Fleksibel: lihat pratinjau per slide atau utuh menyambung, lalu unduh semua slide sekaligus, satu slide saja, atau gambar panorama utuh.",
       ],
-      tech: ["HTML5 Canvas 2D", "8 Layout Engine", "Pointer Drag & Zoom", "Vanilla JS", "Liquid Glass UI"],
+      tech: ["HTML5 Canvas 2D", "Custom Layout Engine", "Drag & Zoom UI", "Vanilla JS"],
       liveUrl: "https://kacacarousel.pages.dev/",
       liveLabel: "Buka KacaCarousel",
       repoUrl: "https://github.com/kenthungmusthofa/Carousel",
     },
     {
       id: "pindai-kaca",
-      category: "webapp",
-      slotLabel: "PROYEK 03 · APLIKASI WEB",
-      codeHint: "4-point perspective · Magic Color · PDF",
-      badge: "Aplikasi Web · Pemindai Dokumen & PDF",
-      title: "PindaiKaca — Document Scanner & PDF",
+      category: "dokumen",
+      slotLabel: "03 · PEMINDAI DOKUMEN",
+      codeHint: "pelurus 4 sudut · pembersih bayangan · PDF",
+      badge: "Dokumen & Acara · Scanner PDF",
+      title: "PindaiKaca — Pemindai Dokumen & PDF",
       summary:
-        "Pemindai dokumen cerdas 100% lokal di browser dengan deteksi tepi otomatis, pelurusan perspektif 4 titik berlensa pembesar, pembersih bayangan Magic Color & B&W, tanda tangan digital, serta ekspor PDF multi-halaman.",
+        "Mengubah foto kertas, KTP, atau struk yang miring dan berbayang menjadi dokumen rata dan bersih, lengkap dengan fitur tanda tangan dan ekspor PDF multi-halaman.",
       desc:
-        "Aplikasi web pemindai dokumen optik dalam ekosistem Liquid Glass yang mengubah foto kertas, struk, KTP, atau kontrak yang miring dan berbayang menjadi dokumen rata setajam hasil scanner meja. Seluruh komputasi mulai dari deteksi sudut, homografi perspektif 4-titik bilinear, normalisasi iluminasi Integral Image, hingga penyusunan berkas biner PDF 1.4 multi-halaman berjalan murni di perangkat pengguna tanpa server eksternal.",
+        "Aplikasi pemindai dokumen yang bekerja langsung dari browser HP atau laptop. Foto dokumen yang diambil miring akan dideteksi sudutnya, diluruskan perspektifnya, dan dibersihkan bayangannya agar tampak tajam seperti hasil scan, lalu bisa digabung menjadi satu file PDF.",
       features: [
-        "Deteksi Tepi & Koreksi Perspektif 4-Titik: mengenali sudut kertas di atas meja secara otomatis dan menyediakan 4 titik pegangan interaktif lengkap dengan kaca pembesar (loupe) presisi serta rotasi 90°.",
-        "Pembersih Bayangan & 4 Filter Optik: menggunakan Integral Image (Summed-Area Table) & Unsharp Masking untuk mode Magic Color (latar putih bersih dengan tinta/stempel tetap berwarna), Dokumen B&W tajam bebas bayangan, Abu-abu Halus, dan Warna Asli.",
-        "Pemindaian Kamera Langsung & Multi-Halaman: ambil foto langsung dari kamera HP/laptop berbingkai pemandu, unggah banyak foto sekaligus, tempel Ctrl+V, atau uji instan lewat generator Contoh Dokumen miring.",
-        "Tanda Tangan Digital & Format Kertas Lengkap: goreskan tanda tangan/paraf langsung di pad tinta lalu geser dan ubah ukurannya di atas dokumen; mendukung format Otomatis, A4, F4/Folio, US Letter, KTP/Kartu, dan Struk.",
-        "Generator PDF Multi-Halaman Murni & Privasi 100%: menyusun berkas PDF multi-halaman bebas watermark maupun gambar PNG/JPG dan cetak langsung tanpa ketergantungan library eksternal, tersinkronisasi penuh dengan tema Liquid Glass portofolio.",
+        "Pelurusan Perspektif 4 Sudut: mendeteksi tepi kertas otomatis dengan 4 titik sudut yang bisa digeser manual menggunakan bantuan kaca pembesar presisi.",
+        "Pembersih Bayangan Kertas: tersedia filter Magic Color (latar putih bersih dengan tulisan/stempel tetap berwarna), Hitam-Putih tajam, Abu-abu, dan Warna Asli.",
+        "Kamera Langsung & Banyak Halaman: memotret langsung dari kamera perangkat atau mengunggah beberapa foto sekaligus untuk disusun berurutan.",
+        "Tanda Tangan & Ekspor PDF: membubuhkan tanda tangan langsung di atas halaman, memilih ukuran kertas (A4, F4, Letter, KTP, Struk), dan mengunduh PDF tanpa watermark.",
       ],
       tech: [
-        "4-Point Homography",
-        "Integral Image Filter",
-        "Native PDF 1.4 Engine",
+        "Perspective Transform",
+        "Image Filtering",
+        "PDF Generator",
         "WebRTC Camera",
-        "Liquid Glass UI",
       ],
       liveUrl: "https://pindaikaca.pages.dev/",
       liveLabel: "Buka PindaiKaca",
@@ -126,28 +122,26 @@ const PORTFOLIO_CONFIG = {
     },
     {
       id: "kaca-rundown",
-      category: "webapp",
-      slotLabel: "PROYEK 04 · APLIKASI WEB",
-      codeHint: "3 template · auto-time · Copy to Word",
-      badge: "Aplikasi Web · Studio Pembuat Rundown Word",
-      title: "KacaRundown — Pembuat Rundown Word",
+      category: "dokumen",
+      slotLabel: "04 · PRODUKTIVITAS ACARA",
+      codeHint: "hitung jam otomatis · 3 template · salin ke Word",
+      badge: "Dokumen & Acara · Pembuat Rundown",
+      title: "KacaRundown — Pembuat Rundown Acara",
       summary:
-        "Studio pembuat rundown acara interaktif dengan 3 template siap pakai, hitung jam & durasi otomatis, kustomisasi kolom & sub-baris bertingkat, pilihan ukuran kertas/margin, serta salin-tempel 1 klik ke Microsoft Word.",
+        "Membuat tabel susunan acara dengan hitung jam otomatis, 3 gaya template, pengaturan kolom fleksibel, dan salin-tempel rapi langsung ke Microsoft Word.",
       desc:
-        "Aplikasi web penyusun rundown acara dalam ekosistem Liquid Glass yang menggantikan kerumitan menggabung sel tabel manual di Microsoft Word. Pengguna cukup mengetik nama sesi, durasi menit, dan rincian sub-baris, memilih dari 3 template (Resmi Kepanitiaan & Kampus, Seminar & Korporat Eksekutif, serta Cue Sheet Panggung EO), mengatur kolom maupun margin kertas A4/F4/Letter, lalu menyalin tabel MSO berformat penuh langsung ke Microsoft Word.",
+        "Aplikasi untuk menyusun rundown kepanitiaan, seminar, atau acara EO tanpa repot merapikan garis dan gabung sel manual di Word. Cukup isi jam mulai dan durasi tiap sesi, pilih gaya tabel serta ukuran kertas, lalu salin tabelnya langsung ke Microsoft Word atau unduh sebagai file .doc.",
       features: [
-        "3 Template Rundown Siap Pakai: Resmi Kepanitiaan & Kampus (pita sesi berwarna pekat, header Waktu -> Jam & Durasi bertingkat, dan garis sub-baris rowspan terpisah), Seminar & Korporat Eksekutif, serta Produksi EO & Cue Sheet Panggung.",
-        "Hitung Jam & Durasi Otomatis + Sub-baris Pintar: cukup isi jam mulai sesi dan durasi menit tiap kegiatan agar rentang waktu menyambung otomatis; tekan Enter di kolom Keterangan untuk memecah sub-baris tabel bergaris pisah secara instan.",
-        "Kolom & Baris Dinamis Sepenuhnya: tambah kolom kustom atau preset (+ PIC, + Lokasi, + Perlengkapan, + Pemateri), atur persentase lebar, perataan teks, urutan kolom, serta multi-sesi/multi-hari.",
-        "Ukuran Kertas & 6 Preset Margin Word: mendukung A4, F4/Folio, dan Letter (Potret/Lanskap) dengan preset margin Sempit 1,27 cm, Normal 2,54 cm, Sedang, Resmi Kampus 4-3-3-3, Lebar, hingga input margin cm kustom.",
-        "Salin & Tempel 1-Klik ke Microsoft Word + Unduh .DOC: menghasilkan HTML MSO inline bebas spasi berlebih sehingga tabel langsung rapi saat ditempel (Ctrl+V) di Word, dilengkapi unduhan berkas .doc dan cetak PDF.",
+        "3 Gaya Template: format Resmi Kepanitiaan & Kampus, Seminar & Korporat, serta Cue Sheet Panggung EO.",
+        "Hitung Waktu Otomatis: rentang jam setiap kegiatan terhitung otomatis dari durasi menitnya, dan rincian sub-kegiatan bisa dipecah rapi cukup dengan menekan Enter.",
+        "Kolom & Multi-Hari Fleksibel: bebas menambah atau mengurutkan kolom (PIC, Lokasi, Perlengkapan, Pemateri) serta membagi acara ke beberapa sesi atau hari.",
+        "Siap Tempel ke Word & Cetak: mendukung ukuran A4, F4, dan Letter dengan pilihan margin standar kampus/kantor, salin 1 klik ke Word, unduh .doc, atau cetak PDF.",
       ],
       tech: [
-        "MSO Word Clipboard HTML",
-        "Auto-Time & Rowspan Engine",
-        "Dynamic Table Schema",
+        "Word Clipboard HTML",
+        "Auto-Time Calculator",
+        "Dynamic Table UI",
         "Vanilla JS",
-        "Liquid Glass UI",
       ],
       liveUrl: "https://kacarundown.pages.dev/",
       liveLabel: "Buka KacaRundown",
@@ -1563,10 +1557,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "✦",
-      title: "Tanya Asisten Interaktif Haikal",
-      sub: "Buka panel percakapan lokal 100% privat",
-      tag: "AI Lokal",
-      kw: "ai chat asisten tanya haikal bot",
+      title: "Tanya Kentus AI",
+      sub: "Ngobrol dengan panda robot asisten Haikal",
+      tag: "AI",
+      kw: "ai chat asisten tanya kentus panda robot bot haikal",
       run: () => openAiPanel(),
     },
     {
@@ -1690,16 +1684,16 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "02",
-      title: "Lompat ke Karya Unggulan",
-      sub: "Pencatat Keuangan & slot proyek berikutnya",
+      title: "Lompat ke Proyek Pilihan",
+      sub: "Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca & KacaRundown",
       tag: "Navigasi",
       kw: "karya proyek portofolio pencatat keuangan",
       run: () => document.getElementById("karya")?.scrollIntoView({ behavior: "smooth" }),
     },
     {
       icon: "03",
-      title: "Lompat ke Keahlian & Kerajinan",
-      sub: "Sistem visual, rekayasa web, & ekosistem",
+      title: "Lompat ke Keahlian",
+      sub: "Desain antarmuka, pengembangan web, & tools",
       tag: "Navigasi",
       kw: "keahlian skill teknologi stack",
       run: () => document.getElementById("keahlian")?.scrollIntoView({ behavior: "smooth" }),
@@ -1842,7 +1836,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================================
-  // 12. ASISTEN AI LOKAL HAIKAL (100% DI BROWSER, TOLERANSI TYPO & KONTEKSTUAL)
+  // 12. KENTUS AI — ASISTEN PANDA ROBOT (WORKERS AI + CADANGAN LOKAL)
   // =========================================================================
   const aiLauncher = document.getElementById("aiLauncher");
   const aiPanel = document.getElementById("aiPanel");
@@ -1851,9 +1845,65 @@ document.addEventListener("DOMContentLoaded", () => {
   const aiChips = document.getElementById("aiChips");
   const aiForm = document.getElementById("aiForm");
   const aiInput = document.getElementById("aiInput");
+  const aiSendBtn = aiForm?.querySelector(".ai-send-btn");
+  const aiStatusText = document.getElementById("aiStatusText");
+  const KENTUS_ENDPOINTS = ["/api/chat", "https://haikalfadhili.pages.dev/api/chat"];
+
+  // Kepala panda robot beranimasi (SVG inline agar animasi CSS bisa menjangkau setiap bagian)
+  const pandaSvg = (uid) => `
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pbKepala${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="1" stop-color="#d7e2ea" />
+        </linearGradient>
+        <radialGradient id="pbMata${uid}" cx="45%" cy="40%" r="65%">
+          <stop offset="0" stop-color="#cffafe" />
+          <stop offset="0.55" stop-color="#22d3ee" />
+          <stop offset="1" stop-color="#0891b2" />
+        </radialGradient>
+      </defs>
+      <line x1="32" y1="13" x2="32" y2="6" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+      <circle class="pb-antena-lampu" cx="32" cy="4.6" r="3" fill="#22d3ee" />
+      <g class="pb-telinga-kiri">
+        <circle cx="14" cy="17" r="8.5" fill="#1e293b" />
+        <circle cx="14" cy="17" r="4.2" fill="#334155" />
+        <circle cx="14" cy="17" r="1.7" fill="#22d3ee" />
+      </g>
+      <g class="pb-telinga-kanan">
+        <circle cx="50" cy="17" r="8.5" fill="#1e293b" />
+        <circle cx="50" cy="17" r="4.2" fill="#334155" />
+        <circle cx="50" cy="17" r="1.7" fill="#22d3ee" />
+      </g>
+      <rect x="3.5" y="31" width="5" height="11" rx="2.2" fill="#94a3b8" />
+      <rect x="55.5" y="31" width="5" height="11" rx="2.2" fill="#94a3b8" />
+      <rect x="7" y="12" width="50" height="46" rx="19" fill="url(#pbKepala${uid})" stroke="#94a3b8" stroke-width="1.2" />
+      <path d="M20 19.8 Q32 15.6 44 19.8" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="32" cy="17.4" r="1.2" fill="#94a3b8" />
+      <ellipse cx="22" cy="33.5" rx="8.2" ry="9.8" transform="rotate(-18 22 33.5)" fill="#1e293b" />
+      <ellipse cx="42" cy="33.5" rx="8.2" ry="9.8" transform="rotate(18 42 33.5)" fill="#1e293b" />
+      <g class="pb-mata">
+        <circle cx="22.6" cy="33.2" r="4.7" fill="url(#pbMata${uid})" />
+        <circle class="pb-pupil" cx="23.6" cy="32.2" r="1.7" fill="#ffffff" />
+      </g>
+      <g class="pb-mata">
+        <circle cx="41.4" cy="33.2" r="4.7" fill="url(#pbMata${uid})" />
+        <circle class="pb-pupil" cx="42.4" cy="32.2" r="1.7" fill="#ffffff" />
+      </g>
+      <ellipse class="pb-pipi" cx="14.6" cy="45" rx="3.6" ry="2.2" fill="#fb7185" />
+      <ellipse class="pb-pipi" cx="49.4" cy="45" rx="3.6" ry="2.2" fill="#fb7185" />
+      <path d="M28.6 41.6h6.8a1 1 0 0 1 .7 1.7l-3.4 3a1 1 0 0 1-1.4 0l-3.4-3a1 1 0 0 1 .7-1.7z" fill="#1e293b" />
+      <path class="pb-mulut" d="M26.8 49.2 Q32 53.4 37.2 49.2" fill="none" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" />
+    </svg>`;
+
+  document.querySelectorAll("[data-panda]").forEach((el, i) => {
+    el.innerHTML = pandaSvg(`-${i}`);
+  });
 
   let aiBooted = false;
+  let aiBusy = false;
   const aiMemory = { visitorName: "" };
+  const aiHistory = [];
 
   const slangDict = {
     gmn: "gimana",
@@ -1905,11 +1955,46 @@ document.addEventListener("DOMContentLoaded", () => {
     return edits + (a.length - i) + (b.length - j) <= 1;
   };
 
-  const appendChatBubble = (role, text, actions = []) => {
-    if (!aiMessages) return;
+  // Markdown ringan yang aman: escape HTML dulu, lalu tebal, kode, tautan, paragraf, dan daftar
+  const escapeHtml = (s) =>
+    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  const formatInline = (line) =>
+    escapeHtml(line)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<.,;:!?)])/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  const renderRichText = (text) => {
+    const blocks = [];
+    let list = null;
+    text.split(/\r?\n/).forEach((rawLine) => {
+      const line = rawLine.trim();
+      const bullet = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+      if (bullet) {
+        if (!list) {
+          list = [];
+          blocks.push({ type: "ul", items: list });
+        }
+        list.push(formatInline(bullet[1]));
+        return;
+      }
+      list = null;
+      if (!line) return;
+      blocks.push({ type: "p", html: formatInline(line.replace(/^#{1,6}\s+/, "")) });
+    });
+    return blocks
+      .map((b) => (b.type === "ul" ? `<ul>${b.items.map((i) => `<li>${i}</li>`).join("")}</ul>` : `<p>${b.html}</p>`))
+      .join("");
+  };
+
+  const appendChatBubble = (role, text, actions = [], rich = false) => {
+    if (!aiMessages) return null;
     const msg = document.createElement("div");
     msg.className = `ai-msg ${role === "user" ? "ai-msg-user" : "ai-msg-bot"}`;
-    msg.textContent = text;
+    if (rich) msg.innerHTML = renderRichText(text);
+    else msg.textContent = text;
 
     if (actions.length > 0) {
       const wrap = document.createElement("div");
@@ -1937,6 +2022,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     aiMessages.appendChild(msg);
     aiMessages.scrollTop = aiMessages.scrollHeight;
+    return msg;
   };
 
   const openAiPanel = () => {
@@ -1949,22 +2035,21 @@ document.addEventListener("DOMContentLoaded", () => {
       aiBooted = true;
       appendChatBubble(
         "bot",
-        "Halo! Saya asisten lokal di portofolio Haikal Fadhili. Anda bisa bertanya seputar aplikasi Pencatat Keuangan, cara kerja material Liquid Glass, keahlian teknis, atau langsung mencoba mengganti atmosfer kaca dari sini.",
+        "Halo! Aku **Kentus AI**, panda robot asisten Haikal Fadhili. Tanyakan apa saja—tentang Haikal, proyek-proyeknya, keahliannya, cara bekerja sama, atau pertanyaan umum lainnya. Aku siap bantu!",
         [
           {
             label: "Buka Pencatat Keuangan ↗",
             href: PORTFOLIO_CONFIG.featuredProject.liveUrl,
           },
           {
-            label: "Coba Atmosfer Senja",
+            label: "Lihat Semua Proyek",
             onClick: () => {
-              prefs.latar = "senja";
-              savePrefs();
-              applyAppearance();
-              showToast("Atmosfer diubah ke Senja");
+              document.getElementById("karya")?.scrollIntoView({ behavior: "smooth" });
+              closeAiPanel();
             },
           },
-        ]
+        ],
+        true
       );
     }
     window.setTimeout(() => aiInput?.focus(), 140);
@@ -2113,9 +2198,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }),
       },
       {
-        keywords: ["siapa", "haikal", "fadhili", "profil", "tentang", "identitas"],
+        keywords: ["siapa", "haikal", "fadhili", "profil", "tentang", "identitas", "kentus"],
         reply: () => ({
-          text: `Haikal Fadhili adalah Web Developer & UI Crafter yang merancang aplikasi web dengan perpaduan kedalaman visual Liquid Glass, performa instan tanpa bloat, dan penghormatan penuh pada privasi pengguna.`,
+          text: `Haikal Fadhili adalah Web Developer & UI Designer yang sedang menempuh studi di Yogyakarta. Ia fokus membangun website dan aplikasi web yang cepat, rapi, mudah digunakan, serta menghargai privasi pengguna—sementara aku Kentus AI, asisten panda robotnya!`,
           actions: [
             {
               label: "Tentang Haikal",
@@ -2180,10 +2265,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (best && maxScore > 0) return best.reply();
+    if (best && maxScore > 0) return { ...best.reply(), score: maxScore };
 
     return {
-      text: `Pertanyaan menarik${greetName}! Sebagai asisten lokal yang berjalan murni di browser ini, saya paling paham seputar karya Pencatat Keuangan, sistem desain Liquid Glass, keahlian teknis Haikal, serta cara berkolaborasi.`,
+      score: 0,
+      text: `Maaf${greetName}, koneksi ke otak AI-ku sedang terganggu, jadi untuk sementara aku hanya bisa menjawab seputar Haikal: proyek-proyeknya (Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca, KacaRundown), keahlian, dan cara menghubunginya. Coba tanyakan lagi sebentar lagi ya!`,
       actions: [
         {
           label: "Buka Command Palette (Ctrl+K)",
@@ -2197,23 +2283,82 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   };
 
-  const askLocalAi = (question) => {
-    const clean = question.trim();
-    if (!clean) return;
+  const setAiBusy = (busy) => {
+    aiBusy = busy;
+    aiPanel?.classList.toggle("is-thinking", busy);
+    aiLauncher?.classList.toggle("is-thinking", busy);
+    if (aiInput) aiInput.disabled = busy;
+    if (aiSendBtn) aiSendBtn.disabled = busy;
+    if (aiStatusText) aiStatusText.textContent = busy ? "Sedang mengetik..." : "Online · siap menjawab";
+  };
+
+  const fetchKentusReply = async () => {
+    const endpoints =
+      window.location.protocol === "file:"
+        ? ["https://haikalfadhili.pages.dev/api/chat"]
+        : window.location.hostname === "haikalfadhili.pages.dev"
+          ? ["/api/chat"]
+          : KENTUS_ENDPOINTS;
+
+    let lastErr = null;
+    for (const url of endpoints) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 28000);
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: aiHistory.slice(-12) }),
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
+          return data.reply.trim();
+        }
+        lastErr = new Error(data.error || `HTTP ${res.status}`);
+        // Jika 404/405 (misalnya dibuka di GitHub Pages atau localhost Laragon), lanjut ke endpoint Cloudflare utama
+        if (res.status !== 404 && res.status !== 405) break;
+      } catch (err) {
+        lastErr = err;
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+    throw lastErr || new Error("Gagal menghubungi Kentus AI");
+  };
+
+  const askKentus = async (question) => {
+    const clean = question.trim().slice(0, 500);
+    if (!clean || aiBusy) return;
     appendChatBubble("user", clean);
+    aiHistory.push({ role: "user", content: clean });
 
     const typing = document.createElement("div");
     typing.className = "ai-msg ai-msg-bot";
-    typing.textContent = "Menyusun jawaban...";
+    typing.setAttribute("aria-label", "Kentus AI sedang mengetik");
+    typing.innerHTML = '<span class="ai-typing"><span></span><span></span><span></span></span>';
     aiMessages?.appendChild(typing);
     if (aiMessages) aiMessages.scrollTop = aiMessages.scrollHeight;
+    setAiBusy(true);
 
-    const res = buildLocalAiReply(clean);
-    const delay = mediaReduceMotion.matches ? 80 : 340;
-    window.setTimeout(() => {
+    // Tombol aksi cepat tetap diambil dari pencocokan lokal agar jawaban AI punya pintasan yang relevan
+    const local = buildLocalAiReply(clean);
+    const actions = local.score > 0 ? local.actions || [] : [];
+
+    try {
+      const reply = await fetchKentusReply();
+      aiHistory.push({ role: "assistant", content: reply });
       typing.remove();
-      appendChatBubble("bot", res.text, res.actions);
-    }, delay);
+      appendChatBubble("bot", reply, actions, true);
+    } catch (err) {
+      console.warn("Kentus AI memakai jawaban cadangan lokal:", err);
+      aiHistory.push({ role: "assistant", content: local.text });
+      typing.remove();
+      appendChatBubble("bot", local.text, local.actions || [], true);
+    } finally {
+      setAiBusy(false);
+      window.setTimeout(() => aiInput?.focus(), 60);
+    }
   };
 
   aiLauncher?.addEventListener("click", () => {
@@ -2225,7 +2370,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   aiChips?.querySelectorAll(".ai-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      askLocalAi(chip.dataset.q || chip.textContent || "");
+      askKentus(chip.dataset.q || chip.textContent || "");
     });
   });
 
@@ -2234,7 +2379,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!aiInput) return;
     const q = aiInput.value;
     aiInput.value = "";
-    askLocalAi(q);
+    askKentus(q);
   });
 
   // =========================================================================
