@@ -1021,6 +1021,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let triggerAboutTransform = null;
 
   if (lensStage) {
+    const clampLens = (v, min, max) => Math.max(min, Math.min(max, v));
     const lens = {
       x: 170,
       y: 210,
@@ -1032,10 +1033,23 @@ document.addEventListener("DOMContentLoaded", () => {
       full: false,
     };
 
-    const setLensTarget = (e) => {
+    const touchLens = {
+      active: false,
+      scrubbing: false,
+      pointerId: null,
+      downX: 0,
+      downY: 0,
+      downTime: 0,
+      movedDist: 0,
+      suppressClickUntil: 0,
+    };
+
+    const setLensTarget = (e, liftForFinger = false) => {
       const rect = lensStage.getBoundingClientRect();
-      lens.tx = e.clientX - rect.left;
-      lens.ty = e.clientY - rect.top;
+      const rawX = e.clientX - rect.left;
+      const rawY = e.clientY - rect.top - (liftForFinger ? 26 : 0);
+      lens.tx = clampLens(rawX, 0, rect.width || 340);
+      lens.ty = clampLens(rawY, 0, rect.height || 430);
     };
 
     lensStage.addEventListener("pointerenter", (e) => {
@@ -1095,6 +1109,97 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
+    // Interaksi Sentuh (Touch Scrubbing & Tap) khusus perangkat layar sentuh pada kartu foto besar
+    lensStage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      if (e.target.closest?.("#lensToggleBtn")) return;
+
+      touchLens.active = true;
+      touchLens.scrubbing = false;
+      touchLens.pointerId = e.pointerId;
+      touchLens.downX = e.clientX;
+      touchLens.downY = e.clientY;
+      touchLens.downTime = performance.now();
+      touchLens.movedDist = 0;
+
+      // Tampilkan pratinjau lensa langsung di titik sentuhan jari bila belum mode penuh
+      if (!lens.full) {
+        setLensTarget(e, true);
+        lens.x = lens.tx;
+        lens.y = lens.ty;
+        lens.hovering = true;
+        lensStage.classList.add("is-hovering");
+        lens.tr = 96;
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!touchLens.active || e.pointerId !== touchLens.pointerId) return;
+      const dx = e.clientX - touchLens.downX;
+      const dy = e.clientY - touchLens.downY;
+      const dist = Math.hypot(dx, dy);
+      touchLens.movedDist = Math.max(touchLens.movedDist, dist);
+
+      if (!touchLens.scrubbing) {
+        if (dist < 8) return;
+        // Jika geseran dominan vertikal, lepaskan agar scroll halaman tetap mulus
+        if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+          touchLens.active = false;
+          touchLens.pointerId = null;
+          if (!lens.full) {
+            lens.hovering = false;
+            lensStage.classList.remove("is-hovering");
+            lens.tr = 0;
+          }
+          return;
+        }
+        // Geseran mendatar/bebas di dalam kartu -> kunci lensa mengikuti jari
+        touchLens.scrubbing = true;
+        try {
+          lensStage.setPointerCapture?.(e.pointerId);
+        } catch (_) {}
+      }
+
+      setLensTarget(e, true);
+      if (!lens.full) {
+        lens.hovering = true;
+        lensStage.classList.add("is-hovering");
+        lens.tr = 104;
+      }
+    });
+
+    const endTouchLens = (e) => {
+      if (!touchLens.active || (e && e.pointerId !== undefined && e.pointerId !== touchLens.pointerId)) return;
+
+      const wasTap =
+        e?.type === "pointerup" &&
+        !touchLens.scrubbing &&
+        touchLens.movedDist < 12 &&
+        performance.now() - touchLens.downTime < 520;
+
+      const wasScrubbing = touchLens.scrubbing;
+      touchLens.active = false;
+      touchLens.scrubbing = false;
+      touchLens.pointerId = null;
+      lens.hovering = false;
+      lensStage.classList.remove("is-hovering");
+
+      if (wasTap) {
+        touchLens.suppressClickUntil = performance.now() + 450;
+        toggleFullLens(e);
+      } else {
+        if (wasScrubbing) {
+          touchLens.suppressClickUntil = performance.now() + 450;
+        }
+        if (!lens.full) {
+          lens.tr = 0;
+        }
+      }
+    };
+
+    window.addEventListener("pointerup", endTouchLens);
+    window.addEventListener("pointercancel", endTouchLens);
+
     triggerAboutTransform = () => toggleFullLens();
 
     lensToggleBtn?.addEventListener("click", (e) => {
@@ -1109,7 +1214,10 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleFullLens();
     });
 
-    lensStage.addEventListener("click", toggleFullLens);
+    lensStage.addEventListener("click", (e) => {
+      if (performance.now() < touchLens.suppressClickUntil) return;
+      toggleFullLens(e);
+    });
     lensStage.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -1123,7 +1231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (lensSurfaceHint) {
         lensSurfaceHint.textContent = mediaFinePointer.matches
           ? "Sorot kursor / klik untuk perubahan →"
-          : "Ketuk foto untuk ubah wujud →";
+          : "Sentuh & geser atau ketuk untuk ubah wujud →";
       }
       if (lensAlterHint) {
         lensAlterHint.textContent = mediaFinePointer.matches
@@ -1134,9 +1242,17 @@ document.addEventListener("DOMContentLoaded", () => {
     syncLensHints();
     mediaFinePointer.addEventListener?.("change", syncLensHints);
 
-    // Di perangkat sentuh (HP), gerakkan pratinjau lensa secara lembut mengikuti scroll halaman
+    // Di perangkat sentuh (HP), gerakkan pratinjau lensa secara lembut mengikuti scroll halaman saat tidak sedang disentuh
     const updateMobileScrollLens = () => {
-      if (mediaFinePointer.matches || lens.full || mediaReduceMotion.matches || prefs.gerak === "jeda") return;
+      if (
+        mediaFinePointer.matches ||
+        touchLens.active ||
+        lens.full ||
+        mediaReduceMotion.matches ||
+        prefs.gerak === "jeda"
+      ) {
+        return;
+      }
       const rect = lensStage.getBoundingClientRect();
       const vh = window.innerHeight || 760;
       const progress = (vh - rect.top) / (vh + rect.height);
