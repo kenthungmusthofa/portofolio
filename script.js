@@ -68,7 +68,7 @@ const PORTFOLIO_CONFIG = {
         "Privasi penuh: gambar tidak pernah meninggalkan perangkat pengguna; tema dan atmosfer otomatis mengikuti pengaturan Liquid Glass di portofolio.",
       ],
       tech: ["Transformers.js", "ONNX Runtime Web", "Canvas API", "Vanilla JS", "Liquid Glass UI"],
-      liveUrl: "https://kenthungmusthofa.github.io/remove-bg/",
+      liveUrl: "https://hapuslatar.pages.dev/",
       liveLabel: "Buka HapusLatar",
       repoUrl: "https://github.com/kenthungmusthofa/remove-bg",
     },
@@ -91,7 +91,7 @@ const PORTFOLIO_CONFIG = {
         "100% Lokal & Selaras Ekosistem: diproses murni di browser perangkat pengguna dan tersinkronisasi penuh dengan pengaturan tema, atmosfer, serta karakter Liquid Glass portofolio.",
       ],
       tech: ["HTML5 Canvas 2D", "8 Layout Engine", "Pointer Drag & Zoom", "Vanilla JS", "Liquid Glass UI"],
-      liveUrl: "https://kenthungmusthofa.github.io/Carousel/",
+      liveUrl: "https://kacacarousel.pages.dev/",
       liveLabel: "Buka KacaCarousel",
       repoUrl: "https://github.com/kenthungmusthofa/Carousel",
     },
@@ -120,7 +120,7 @@ const PORTFOLIO_CONFIG = {
         "WebRTC Camera",
         "Liquid Glass UI",
       ],
-      liveUrl: "https://kenthungmusthofa.github.io/document-scanner/",
+      liveUrl: "https://pindaikaca.pages.dev/",
       liveLabel: "Buka PindaiKaca",
       repoUrl: "https://github.com/kenthungmusthofa/document-scanner",
     },
@@ -149,7 +149,7 @@ const PORTFOLIO_CONFIG = {
         "Vanilla JS",
         "Liquid Glass UI",
       ],
-      liveUrl: "https://kenthungmusthofa.github.io/rundown-template/",
+      liveUrl: "https://kacarundown.pages.dev/",
       liveLabel: "Buka KacaRundown",
       repoUrl: "https://github.com/kenthungmusthofa/rundown-template",
     },
@@ -1503,7 +1503,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "Hapus latar gambar — mode Cerdas (AI) & Warna Polos",
       tag: "Live App",
       kw: "hapus latar remove bg background foto gambar transparan png ai polos",
-      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "hapus-latar")?.liveUrl || "https://kenthungmusthofa.github.io/remove-bg/", "_blank", "noopener,noreferrer"),
+      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "hapus-latar")?.liveUrl || "https://hapuslatar.pages.dev/", "_blank", "noopener,noreferrer"),
     },
     {
       icon: "◈",
@@ -1519,7 +1519,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "Studio carousel 4, 5, & 6 foto — edit langsung & ekspor PNG",
       tag: "Live App",
       kw: "carousel template foto kolase instagram slide 4 5 6 foto kacacarousel",
-      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-carousel")?.liveUrl || "https://kenthungmusthofa.github.io/Carousel/", "_blank", "noopener,noreferrer"),
+      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-carousel")?.liveUrl || "https://kacacarousel.pages.dev/", "_blank", "noopener,noreferrer"),
     },
     {
       icon: "◈",
@@ -1535,7 +1535,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "Pemindai dokumen 4-titik perspektif, Magic Color, & ekspor PDF",
       tag: "Live App",
       kw: "pindaikaca scanner document pindai scan dokumen pdf kertas ktp struk tanda tangan",
-      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "pindai-kaca")?.liveUrl || "https://kenthungmusthofa.github.io/document-scanner/", "_blank", "noopener,noreferrer"),
+      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "pindai-kaca")?.liveUrl || "https://pindaikaca.pages.dev/", "_blank", "noopener,noreferrer"),
     },
     {
       icon: "◈",
@@ -1551,7 +1551,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "3 template rundown, hitung jam otomatis, margin, & salin ke Word",
       tag: "Live App",
       kw: "kacarundown rundown jadwal acara template word kepanitiaan seminar cue sheet margin",
-      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-rundown")?.liveUrl || "https://kenthungmusthofa.github.io/rundown-template/", "_blank", "noopener,noreferrer"),
+      run: () => window.open(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-rundown")?.liveUrl || "https://kacarundown.pages.dev/", "_blank", "noopener,noreferrer"),
     },
     {
       icon: "◈",
@@ -2062,7 +2062,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reply: () => ({
           text: `HapusLatar adalah aplikasi web karya Haikal untuk menghapus latar belakang gambar dengan dua opsi: Hapus Cerdas (AI RMBG-1.4 yang berjalan lokal di browser) dan Latar Warna Polos (deteksi warna otomatis + toleransi). Gambar tidak pernah diunggah ke server, dan hasilnya bisa diunduh sebagai PNG transparan.`,
           actions: [
-            { label: "Buka HapusLatar ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "hapus-latar")?.liveUrl || "https://kenthungmusthofa.github.io/remove-bg/" },
+            { label: "Buka HapusLatar ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "hapus-latar")?.liveUrl || "https://hapuslatar.pages.dev/" },
             { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("hapus-latar"); } },
           ],
         }),
@@ -2072,7 +2072,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reply: () => ({
           text: `KacaCarousel adalah studio template carousel foto karya Haikal dalam ekosistem Liquid Glass. Tersedia 8 template siap pakai (3 template 4 foto, 2 template 5 foto, dan 3 template 6 foto). Pengguna bisa memasukkan foto, menggeser/zoom langsung di kanvas, mengedit teks & filter warna, lalu mengunduh slide PNG resolusi tinggi 1080p.`,
           actions: [
-            { label: "Buka KacaCarousel ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-carousel")?.liveUrl || "https://kenthungmusthofa.github.io/Carousel/" },
+            { label: "Buka KacaCarousel ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-carousel")?.liveUrl || "https://kacacarousel.pages.dev/" },
             { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("kaca-carousel"); } },
           ],
         }),
@@ -2082,7 +2082,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reply: () => ({
           text: `PindaiKaca adalah aplikasi pemindai dokumen cerdas karya Haikal dalam ekosistem Liquid Glass. Mendukung deteksi tepi otomatis, pelurusan perspektif 4-titik dengan kaca pembesar, pembersih bayangan kertas (Magic Color & Dokumen B&W), pembubuhan tanda tangan digital, serta ekspor PDF multi-halaman 100% lokal di browser tanpa server.`,
           actions: [
-            { label: "Buka PindaiKaca ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "pindai-kaca")?.liveUrl || "https://kenthungmusthofa.github.io/document-scanner/" },
+            { label: "Buka PindaiKaca ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "pindai-kaca")?.liveUrl || "https://pindaikaca.pages.dev/" },
             { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("pindai-kaca"); } },
           ],
         }),
@@ -2092,7 +2092,7 @@ document.addEventListener("DOMContentLoaded", () => {
         reply: () => ({
           text: `KacaRundown adalah studio template pembuat rundown acara karya Haikal yang dirancang agar jauh lebih cepat daripada membuat tabel manual di Word. Tersedia 3 template (Resmi Kepanitiaan & Kampus, Korporat Eksekutif, dan Cue Sheet EO), hitung jam & durasi otomatis, kustomisasi kolom & sub-baris rowspan, pilihan ukuran/margin kertas, serta tombol Salin & Tempel langsung ke Microsoft Word.`,
           actions: [
-            { label: "Buka KacaRundown ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-rundown")?.liveUrl || "https://kenthungmusthofa.github.io/rundown-template/" },
+            { label: "Buka KacaRundown ↗", href: PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "kaca-rundown")?.liveUrl || "https://kacarundown.pages.dev/" },
             { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("kaca-rundown"); } },
           ],
         }),
