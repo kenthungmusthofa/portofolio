@@ -552,8 +552,21 @@ document.addEventListener("DOMContentLoaded", () => {
       idCard.setAttribute("aria-pressed", String(idLens.full));
       if (idPassLabel) idPassLabel.textContent = idLens.full ? "SYMBIOTE PASS" : "CREATOR PASS";
       if (idSerialLabel) idSerialLabel.textContent = idLens.full ? "SP // 02" : "HF // 01";
-      if (idPhotoHintText) idPhotoHintText.textContent = idLens.full ? "Klik: Asli" : "Klik: Ubah";
+      const actWord = mediaFinePointer.matches ? "Klik" : "Ketuk";
+      if (idPhotoHintText) idPhotoHintText.textContent = idLens.full ? `${actWord}: Asli` : `${actWord}: Ubah`;
     };
+
+    const stageCaptionEl = document.getElementById("stageCaption");
+    const syncTouchCopy = () => {
+      syncIdCardModeUi();
+      if (stageCaptionEl) {
+        stageCaptionEl.textContent = mediaFinePointer.matches
+          ? "Tarik kartu untuk mengayunkannya · klik foto untuk melihat versi lainnya."
+          : "Scroll untuk efek ayunan kaca · geser ke samping untuk menarik kartu · ketuk untuk ubah foto.";
+      }
+    };
+    syncTouchCopy();
+    mediaFinePointer.addEventListener?.("change", syncTouchCopy);
 
     toggleCardAlterMode = (clientX, clientY) => {
       if (idCardPhotoWrap && typeof clientX === "number" && typeof clientY === "number") {
@@ -601,6 +614,8 @@ document.addEventListener("DOMContentLoaded", () => {
       hoverRotX: 0,
       hoverRotY: 0,
       isDragging: false,
+      touchPending: false,
+      pointerType: "",
       pointerId: null,
       grabOffsetX: 0,
       grabOffsetY: 0,
@@ -639,7 +654,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     heroSection.addEventListener("pointermove", (e) => {
-      if (phys.isDragging) return;
+      if (phys.isDragging || e.pointerType === "touch") return;
       const rect = idCard.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -723,13 +738,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     idCard.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
+      const isTouch = e.pointerType === "touch";
+      if (!isTouch) {
+        e.preventDefault();
+      }
       const sRect = lanyardStage.getBoundingClientRect();
       const tip = nodes[NODE_COUNT - 1];
       const pxStage = e.clientX - sRect.left;
       const pyStage = e.clientY - sRect.top;
 
-      phys.isDragging = true;
+      phys.pointerType = e.pointerType || "mouse";
       phys.pointerId = e.pointerId;
       phys.grabOffsetX = tip.x - pxStage;
       phys.grabOffsetY = tip.y - pyStage;
@@ -744,18 +762,51 @@ document.addEventListener("DOMContentLoaded", () => {
       phys.throwVx = 0;
       phys.throwVy = 0;
 
-      idCard.classList.add("dragging");
-      idCard.setPointerCapture?.(e.pointerId);
+      if (isTouch) {
+        // Biarkan scroll vertikal HP tetap mulus; baru kunci drag jika jari digeser mendatar
+        phys.touchPending = true;
+        phys.isDragging = false;
+      } else {
+        phys.touchPending = false;
+        phys.isDragging = true;
+        idCard.classList.add("dragging");
+        idCard.setPointerCapture?.(e.pointerId);
+      }
     });
 
     window.addEventListener("pointermove", (e) => {
-      if (!phys.isDragging || e.pointerId !== phys.pointerId) return;
+      if (e.pointerId !== phys.pointerId) return;
+
+      if (phys.touchPending) {
+        const dxTotal = e.clientX - phys.downX;
+        const dyTotal = e.clientY - phys.downY;
+        const distTotal = Math.hypot(dxTotal, dyTotal);
+        phys.movedDist = Math.max(phys.movedDist, distTotal);
+        if (distTotal < 8) return;
+
+        // Jika arah dominan vertikal -> lepaskan agar halaman HP bisa di-scroll tanpa hambatan
+        if (Math.abs(dyTotal) > Math.abs(dxTotal) * 1.05) {
+          phys.touchPending = false;
+          phys.pointerId = null;
+          return;
+        }
+
+        // Jika arah dominan mendatar -> aktifkan ayunan tarik kartu
+        phys.touchPending = false;
+        phys.isDragging = true;
+        idCard.classList.add("dragging");
+        try {
+          idCard.setPointerCapture?.(e.pointerId);
+        } catch (_) {}
+      }
+
+      if (!phys.isDragging) return;
       const sRect = lanyardStage.getBoundingClientRect();
       const rawX = e.clientX - sRect.left + phys.grabOffsetX;
       const rawY = e.clientY - sRect.top + phys.grabOffsetY;
 
-      phys.dragX = clamp(rawX, -sRect.left + 44, window.innerWidth - sRect.left - 44);
-      phys.dragY = clamp(rawY, -sRect.top + 12, window.innerHeight - sRect.top - 90);
+      phys.dragX = clamp(rawX, -sRect.left + 32, window.innerWidth - sRect.left - 32);
+      phys.dragY = clamp(rawY, -sRect.top + 12, window.innerHeight - sRect.top - 70);
 
       const mdx = e.clientX - phys.lastX;
       const mdy = e.clientY - phys.lastY;
@@ -772,14 +823,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const releaseCard = (e) => {
-      if (!phys.isDragging) return;
       if (e && e.pointerId !== undefined && e.pointerId !== phys.pointerId) return;
+
+      if (phys.touchPending) {
+        const wasTouchTap =
+          e?.type === "pointerup" &&
+          phys.movedDist < 11 &&
+          performance.now() - phys.downTime < 520;
+        phys.touchPending = false;
+        phys.pointerId = null;
+        if (wasTouchTap) {
+          toggleCardAlterMode?.(e.clientX, e.clientY);
+        }
+        return;
+      }
+
+      if (!phys.isDragging) return;
       phys.isDragging = false;
+      phys.pointerId = null;
       idCard.classList.remove("dragging");
 
       const wasTap =
         e?.type === "pointerup" &&
-        phys.movedDist < 7 &&
+        phys.movedDist < 8 &&
         performance.now() - phys.downTime < 480;
 
       if (wasTap) {
@@ -789,11 +855,41 @@ document.addEventListener("DOMContentLoaded", () => {
         tip.oldX = tip.x - clamp(phys.throwVx * 1.15, -34, 34);
         tip.oldY = tip.y - clamp(phys.throwVy * 1.15, -34, 34);
       }
-      idCard.style.setProperty("--glare-opacity", "0.2");
+      idCard.style.setProperty("--glare-opacity", "0.22");
     };
 
     window.addEventListener("pointerup", releaseCard);
     window.addEventListener("pointercancel", releaseCard);
+
+    // Efek ayunan tali & kilau kaca reaktif saat halaman di-scroll (terutama di layar HP)
+    let lastCardScrollY = window.scrollY;
+    const onCardScroll = () => {
+      const sy = window.scrollY;
+      const dy = sy - lastCardScrollY;
+      lastCardScrollY = sy;
+      if (phys.isDragging || mediaReduceMotion.matches || prefs.gerak === "jeda") return;
+
+      const sRect = lanyardStage.getBoundingClientRect();
+      const vh = window.innerHeight || 760;
+      if (sRect.bottom < -100 || sRect.top > vh + 100) return;
+
+      const tip = nodes[NODE_COUNT - 1];
+      tip.oldY += clamp(dy * 0.12, -4.2, 4.2);
+      tip.oldX -= clamp(dy * 0.08 * Math.cos(sy * 0.014), -3.4, 3.4);
+
+      if (!mediaFinePointer.matches) {
+        const centerOffset = (sRect.top + sRect.height * 0.5 - vh * 0.5) / (vh * 0.55);
+        const clamped = clamp(centerOffset, -1, 1);
+        phys.hoverRotX = clamped * 11;
+        phys.hoverRotY = Math.sin(sy * 0.011) * 10;
+        const gx = clamp(50 + Math.sin(sy * 0.013) * 32, 14, 86);
+        const gy = clamp(48 - clamped * 28, 14, 86);
+        idCard.style.setProperty("--glare-x", `${gx.toFixed(1)}%`);
+        idCard.style.setProperty("--glare-y", `${gy.toFixed(1)}%`);
+        idCard.style.setProperty("--glare-opacity", `${(0.24 + (1 - Math.abs(clamped)) * 0.22).toFixed(2)}`);
+      }
+    };
+    window.addEventListener("scroll", onCardScroll, { passive: true });
 
     const buildPath = () => {
       let d = `M ${nodes[0].x.toFixed(1)} ${nodes[0].y.toFixed(1)}`;
@@ -1021,6 +1117,42 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    const lensSurfaceHint = document.getElementById("lensSurfaceHint");
+    const lensAlterHint = document.getElementById("lensAlterHint");
+    const syncLensHints = () => {
+      if (lensSurfaceHint) {
+        lensSurfaceHint.textContent = mediaFinePointer.matches
+          ? "Sorot kursor / klik untuk perubahan →"
+          : "Ketuk foto untuk ubah wujud →";
+      }
+      if (lensAlterHint) {
+        lensAlterHint.textContent = mediaFinePointer.matches
+          ? "Klik lagi untuk kembali ke foto asli"
+          : "Ketuk lagi untuk kembali ke foto asli";
+      }
+    };
+    syncLensHints();
+    mediaFinePointer.addEventListener?.("change", syncLensHints);
+
+    // Di perangkat sentuh (HP), gerakkan pratinjau lensa secara lembut mengikuti scroll halaman
+    const updateMobileScrollLens = () => {
+      if (mediaFinePointer.matches || lens.full || mediaReduceMotion.matches || prefs.gerak === "jeda") return;
+      const rect = lensStage.getBoundingClientRect();
+      const vh = window.innerHeight || 760;
+      const progress = (vh - rect.top) / (vh + rect.height);
+      if (progress > 0.22 && progress < 0.82) {
+        const t = (progress - 0.22) / 0.6;
+        lens.tx = rect.width * (0.3 + t * 0.44);
+        lens.ty = rect.height * (0.32 + Math.sin(t * Math.PI) * 0.28);
+        lens.tr = Math.sin(t * Math.PI) * 74;
+        lensStage.classList.add("is-hovering");
+      } else {
+        lens.tr = 0;
+        lensStage.classList.remove("is-hovering");
+      }
+    };
+    window.addEventListener("scroll", updateMobileScrollLens, { passive: true });
+
     const animateLens = () => {
       lens.x += (lens.tx - lens.x) * 0.22;
       lens.y += (lens.ty - lens.y) * 0.22;
@@ -1190,6 +1322,40 @@ document.addEventListener("DOMContentLoaded", () => {
       openLightbox();
     }
   });
+
+  // Gestur geser kiri/kanan (swipe) pada pratinjau aplikasi untuk berpindah tab di HP
+  if (mockupFloatWrap) {
+    const viewOrder = ["hari-ini", "riwayat", "pengaturan", "mobile"];
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swiping = false;
+    mockupFloatWrap.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swiping = true;
+      },
+      { passive: true }
+    );
+    mockupFloatWrap.addEventListener(
+      "touchend",
+      (e) => {
+        if (!swiping || e.changedTouches.length !== 1) return;
+        swiping = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          const idx = viewOrder.indexOf(currentView);
+          const nextIdx = dx < 0 ? (idx + 1) % viewOrder.length : (idx - 1 + viewOrder.length) % viewOrder.length;
+          currentView = viewOrder[nextIdx];
+          updateFeaturedPreview(true);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   // Lightbox pratinjau penuh
   const lightboxModal = document.getElementById("lightboxModal");
@@ -2025,11 +2191,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return msg;
   };
 
+  const syncAiViewport = () => {
+    if (!aiPanel || !window.visualViewport || window.innerWidth > 859) {
+      aiPanel?.style.removeProperty("bottom");
+      aiPanel?.style.removeProperty("max-height");
+      return;
+    }
+    const vv = window.visualViewport;
+    const kbHeight = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    if (kbHeight > 80) {
+      aiPanel.style.bottom = `${kbHeight + 10}px`;
+      aiPanel.style.maxHeight = `${Math.max(240, vv.height - 86)}px`;
+    } else {
+      aiPanel.style.removeProperty("bottom");
+      aiPanel.style.removeProperty("max-height");
+    }
+  };
+
+  window.visualViewport?.addEventListener("resize", syncAiViewport);
+  window.visualViewport?.addEventListener("scroll", syncAiViewport);
+
   const openAiPanel = () => {
     if (!aiPanel || !aiLauncher) return;
     aiPanel.classList.add("open");
     aiPanel.setAttribute("aria-hidden", "false");
     aiLauncher.setAttribute("aria-expanded", "true");
+    document.body.classList.add("ai-chat-open");
+    syncAiViewport();
 
     if (!aiBooted) {
       aiBooted = true;
@@ -2052,7 +2240,9 @@ document.addEventListener("DOMContentLoaded", () => {
         true
       );
     }
-    window.setTimeout(() => aiInput?.focus(), 140);
+    if (mediaFinePointer.matches) {
+      window.setTimeout(() => aiInput?.focus(), 140);
+    }
   };
 
   const closeAiPanel = () => {
@@ -2060,7 +2250,16 @@ document.addEventListener("DOMContentLoaded", () => {
     aiPanel.classList.remove("open");
     aiPanel.setAttribute("aria-hidden", "true");
     aiLauncher.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("ai-chat-open");
+    aiPanel.style.removeProperty("bottom");
+    aiPanel.style.removeProperty("max-height");
   };
+
+  document.querySelectorAll("#mobileNav a").forEach((navLink) => {
+    navLink.addEventListener("click", () => {
+      if (aiPanel?.classList.contains("open")) closeAiPanel();
+    });
+  });
 
   const buildLocalAiReply = (raw) => {
     const { text, tokens } = normalizeText(raw);
