@@ -147,6 +147,35 @@ const PORTFOLIO_CONFIG = {
       liveLabel: "Buka KacaRundown",
       repoUrl: "https://github.com/kenthungmusthofa/rundown-template",
     },
+    {
+      id: "cari-preset",
+      category: "foto",
+      slotLabel: "05 · PRESET & XML",
+      codeHint: "TikTok & YouTube · caption, bio, komentar",
+      badge: "Media & Desain · Pencari Preset Video",
+      title: "CariPreset — Pencari Preset 5 MB & XML",
+      summary:
+        "Mencari tautan preset Alight Motion (di bawah 5 MB) dan file XML otomatis dari caption, bio kreator, serta komentar pada video TikTok atau YouTube.",
+      desc:
+        "Aplikasi web untuk mempermudah editor video menemukan tautan preset Alight Motion (5 MB) maupun file XML dari video TikTok atau YouTube tanpa perlu menyalin manual satu per satu. Cukup tempel link video, lalu sistem memindai caption, bio, dan komentar serta menyajikannya dalam daftar kartu siap salin atau buka.",
+      features: [
+        "Tempel Cepat dari Clipboard: tersedia kolom link dengan deteksi otomatis platform (TikTok / YouTube) serta tombol Tempel sekali klik.",
+        "Pemindaian 3 Sumber Video: mengekstrak tautan dari caption/deskripsi video, bio profil/channel kreator (termasuk halaman Link-in-Bio publik), serta komentar kreator yang di-pin.",
+        "Klasifikasi Cerdas Preset vs XML: menormalisasi huruf bergaya Unicode, membuka tautan pemendek (shortener), dan memberi label jelas antara Preset (5 MB) dan file XML.",
+        "Kartu Hasil & Umpan Balik Lengkap: dilengkapi filter kategori hasil, tombol Salin & Buka di setiap kartu, indikator pemindaian (loading state), pesan preset tidak ditemukan, serta validasi link tidak valid.",
+      ],
+      tech: [
+        "Cloudflare Pages Functions",
+        "PHP cURL Multi",
+        "Unicode Link Parser",
+        "Liquid Glass UI",
+      ],
+      liveUrl: "https://caripreset.pages.dev/",
+      localUrl: "../caripreset/",
+      localTestHost: "caripreset.test",
+      liveLabel: "Buka CariPreset",
+      repoUrl: "https://github.com/kenthungmusthofa/caripreset",
+    },
   ],
 };
 
@@ -1511,6 +1540,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. RENDER SLOT PROYEK TAMBAHAN, FILTER KATEGORI, & MODAL DETAIL PROYEK
   // =========================================================================
   const additionalGrid = document.getElementById("additionalProjectsGrid");
+  const isLocalPortfolioHost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname.endsWith(".test");
+
+  const resolveProjectLiveUrl = (item) => {
+    if (!item) return "";
+    if (isLocalPortfolioHost && item.localUrl) {
+      if (window.location.hostname.endsWith(".test") && item.localTestHost) {
+        return `${window.location.protocol}//${item.localTestHost}/`;
+      }
+      return item.localUrl;
+    }
+    return item.liveUrl || "";
+  };
+
   const allProjectsMap = new Map();
   allProjectsMap.set(PORTFOLIO_CONFIG.featuredProject.id, PORTFOLIO_CONFIG.featuredProject);
   PORTFOLIO_CONFIG.additionalProjects.forEach((p) => allProjectsMap.set(p.id, p));
@@ -1565,9 +1610,10 @@ document.addEventListener("DOMContentLoaded", () => {
       detailBtn.addEventListener("click", () => openProjectModal(item.id));
       foot.appendChild(detailBtn);
 
-      if (item.liveUrl) {
+      const resolvedUrl = resolveProjectLiveUrl(item);
+      if (resolvedUrl) {
         const liveLink = document.createElement("a");
-        liveLink.href = item.liveUrl;
+        liveLink.href = resolvedUrl;
         liveLink.target = "_blank";
         liveLink.rel = "noopener noreferrer";
         liveLink.className = "btn primary btn-compact";
@@ -1647,8 +1693,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (modalPrimaryLink && modalPrimaryLabel) {
-      if (item.liveUrl) {
-        modalPrimaryLink.href = item.liveUrl;
+      const resolvedModalUrl = resolveProjectLiveUrl(item);
+      if (resolvedModalUrl) {
+        modalPrimaryLink.href = resolvedModalUrl;
         modalPrimaryLabel.textContent = item.liveLabel || "Buka Aplikasi";
         modalPrimaryLink.hidden = false;
       } else {
@@ -1836,6 +1883,28 @@ document.addEventListener("DOMContentLoaded", () => {
       tag: "Karya",
       kw: "detail kacarundown pembuat rundown jadwal acara word",
       run: () => openProjectModal("kaca-rundown"),
+    },
+    {
+      icon: "◇",
+      title: "Buka Aplikasi: CariPreset (Preset 5 MB & XML)",
+      sub: "Cari link preset Alight Motion & XML dari video TikTok / YouTube",
+      tag: "Live App",
+      kw: "caripreset preset xml 5mb 5 mb alight motion tiktok youtube caption bio komentar",
+      run: () =>
+        window.open(
+          resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "cari-preset")) ||
+            "https://caripreset.pages.dev/",
+          "_blank",
+          "noopener,noreferrer"
+        ),
+    },
+    {
+      icon: "◈",
+      title: "Detail Proyek: CariPreset",
+      sub: "Lihat alur ekstraksi preset 5 MB & XML dari caption, bio, dan komentar",
+      tag: "Karya",
+      kw: "detail caripreset preset xml 5mb tiktok youtube",
+      run: () => openProjectModal("cari-preset"),
     },
     {
       icon: "✦",
@@ -2498,6 +2567,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }),
       },
       {
+        keywords: ["preset", "caripreset", "xml", "5mb", "alight", "motion", "tiktok", "youtube", "caption", "komentar"],
+        reply: () => ({
+          text: `CariPreset adalah aplikasi web karya Haikal untuk mencari tautan preset Alight Motion (di bawah 5 MB) dan file XML dari video TikTok atau YouTube. Pengguna cukup menempel link video, lalu sistem memindai caption, bio kreator, serta komentar dan menampilkannya sebagai kartu berlabel Preset atau XML lengkap dengan tombol Salin dan Buka.`,
+          actions: [
+            {
+              label: "Buka CariPreset ↗",
+              href:
+                resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "cari-preset")) ||
+                "https://caripreset.pages.dev/",
+            },
+            { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("cari-preset"); } },
+          ],
+        }),
+      },
+      {
         keywords: ["skill", "keahlian", "teknologi", "stack", "bahasa", "kode", "pwa", "javascript", "css"],
         reply: () => ({
           text: `Haikal berfokus pada rekayasa antarmuka & aplikasi web modern: Semantic HTML5, CSS3 tingkat lanjut (Liquid Glass, SVG optical filters, kurva pegas linear, fluid grid), JavaScript ES Modules & TypeScript, arsitektur Offline-First PWA (Service Worker, Web Locks API), serta optimasi performa lintas perangkat.`,
@@ -2584,7 +2668,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return {
       score: 0,
-      text: `Maaf${greetName}, koneksi ke otak AI-ku sedang terganggu, jadi untuk sementara aku hanya bisa menjawab seputar Haikal: proyek-proyeknya (Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca, KacaRundown), keahlian, dan cara menghubunginya. Coba tanyakan lagi sebentar lagi ya!`,
+      text: `Maaf${greetName}, koneksi ke otak AI-ku sedang terganggu, jadi untuk sementara aku hanya bisa menjawab seputar Haikal: proyek-proyeknya (Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca, KacaRundown, CariPreset), keahlian, dan cara menghubunginya. Coba tanyakan lagi sebentar lagi ya!`,
       actions: [
         {
           label: "Buka Command Palette (Ctrl+K)",
