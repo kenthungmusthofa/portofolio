@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="kcBg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="52%" stop-color="#be185d"/>
+      <stop offset="100%" stop-color="#470821"/>
+    </linearGradient>
+    <radialGradient id="kcGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(49 13) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kcRim" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="kcMainSlide" x1="20" y1="12" x2="44" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffe4e6" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tile Dasar Coral-Rose Studio Liquid Glass -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#kcBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#kcGlow)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.4" stroke="url(#kcRim)" stroke-width="1.25"/>
+
+  <!-- Slide Kiri & Slide Kanan (Seamless Multi-Slide Carousel) -->
+  <rect x="8.5" y="17.5" width="14" height="27" rx="4.2" fill="#ffffff" fill-opacity="0.24" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.1"/>
+  <rect x="41.5" y="17.5" width="14" height="27" rx="4.2" fill="#ffffff" fill-opacity="0.24" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.1"/>
+
+  <!-- Slide Tengah Utama 4:5 -->
+  <rect x="19.5" y="13" width="25" height="33.5" rx="6" fill="url(#kcMainSlide)" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Matahari & Pita Panorama Menyambung Lintas 3 Slide! -->
+  <circle cx="28" cy="22.5" r="3.3" fill="#fb7185"/>
+  <path d="M10.5 38.5L17.5 32.5L21.5 35.5" stroke="#ffe4e6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.5 37.5L28.8 29.8L35 35.8L39.2 31.6L42.8 36.8V42.2H21.5Z" fill="#be185d" fill-opacity="0.88"/>
+  <path d="M42.5 35.5L48.5 30.8L53.5 36.5" stroke="#ffe4e6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Indikator Dots Carousel di Bawah -->
+  <circle cx="26.5" cy="52" r="1.7" fill="#ffffff" fill-opacity="0.48"/>
+  <rect x="30.2" y="50.3" width="7.2" height="3.4" rx="1.7" fill="#ffffff"/>
+  <circle cx="40.8" cy="52" r="1.7" fill="#ffffff" fill-opacity="0.48"/>
+</svg>

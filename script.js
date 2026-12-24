@@ -26,6 +26,8 @@ const PORTFOLIO_CONFIG = {
     id: "pencatat-keuangan",
     badge: "Proyek Utama · Aplikasi Web (PWA)",
     title: "Pencatat Keuangan",
+    logoUrl: "./assets/logos/pencatat-keuangan.svg",
+    domain: "pencatatkeuangan.pages.dev",
     desc:
       "Aplikasi pencatat pemasukan dan pengeluaran harian dalam Rupiah yang saya bangun agar ringan dan praktis dipakai sehari-hari. Tidak membutuhkan registrasi akun, seluruh data tersimpan langsung di perangkat pengguna, bisa dipasang ke layar utama HP layaknya aplikasi native, dan tetap berjalan penuh saat offline.",
     features: [
@@ -55,6 +57,10 @@ const PORTFOLIO_CONFIG = {
       codeHint: "AI di browser · tanpa upload · PNG transparan",
       badge: "Foto & Desain · Penghapus Latar",
       title: "HapusLatar — Penghapus Latar Foto",
+      logoUrl: "./assets/logos/hapus-latar.svg",
+      domain: "hapuslatar.pages.dev",
+      tintA: "#6e5ff6",
+      tintB: "#251e5e",
       summary:
         "Menghapus background foto langsung di browser dengan pilihan mode AI otomatis untuk foto kompleks dan mode warna polos untuk pas foto atau foto produk.",
       desc:
@@ -78,6 +84,10 @@ const PORTFOLIO_CONFIG = {
       codeHint: "8 template · geser & zoom · ekspor PNG 1080p",
       badge: "Foto & Desain · Studio Carousel",
       title: "KacaCarousel — Studio Carousel Foto",
+      logoUrl: "./assets/logos/kaca-carousel.svg",
+      domain: "kacacarousel.pages.dev",
+      tintA: "#e84c7c",
+      tintB: "#5c0e2c",
       summary:
         "Alat pembuat slide carousel Instagram dengan 8 pilihan tata letak (4, 5, dan 6 foto), lengkap dengan pengaturan posisi foto, warna, teks, dan unduh PNG 1080p.",
       desc:
@@ -100,6 +110,10 @@ const PORTFOLIO_CONFIG = {
       codeHint: "pelurus 4 sudut · pembersih bayangan · PDF",
       badge: "Dokumen & Acara · Scanner PDF",
       title: "PindaiKaca — Pemindai Dokumen & PDF",
+      logoUrl: "./assets/logos/pindai-kaca.svg",
+      domain: "pindaikaca.pages.dev",
+      tintA: "#1fa2e0",
+      tintB: "#0a3659",
       summary:
         "Mengubah foto kertas, KTP, atau struk yang miring dan berbayang menjadi dokumen rata dan bersih, lengkap dengan fitur tanda tangan dan ekspor PDF multi-halaman.",
       desc:
@@ -127,6 +141,10 @@ const PORTFOLIO_CONFIG = {
       codeHint: "hitung jam otomatis · 3 template · salin ke Word",
       badge: "Dokumen & Acara · Pembuat Rundown",
       title: "KacaRundown — Pembuat Rundown Acara",
+      logoUrl: "./assets/logos/kaca-rundown.svg",
+      domain: "kacarundown.pages.dev",
+      tintA: "#df880b",
+      tintB: "#562307",
       summary:
         "Membuat tabel susunan acara dengan hitung jam otomatis, 3 gaya template, pengaturan kolom fleksibel, dan salin-tempel rapi langsung ke Microsoft Word.",
       desc:
@@ -154,6 +172,10 @@ const PORTFOLIO_CONFIG = {
       codeHint: "TikTok & YouTube · caption, bio, komentar",
       badge: "Media & Desain · Pencari Preset Video",
       title: "CariPreset — Pencari Preset 5 MB & XML",
+      logoUrl: "./assets/logos/cari-preset.svg",
+      domain: "caripreset.pages.dev",
+      tintA: "#11acc8",
+      tintB: "#291d66",
       summary:
         "Mencari tautan preset Alight Motion (di bawah 5 MB) dan file XML otomatis dari caption, bio kreator, serta komentar pada video TikTok atau YouTube.",
       desc:
@@ -1575,15 +1597,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const visual = document.createElement("div");
       visual.className = "project-visual";
+      if (item.tintA) visual.style.setProperty("--proj-tint-a", item.tintA);
+      if (item.tintB) visual.style.setProperty("--proj-tint-b", item.tintB);
+
       const orb = document.createElement("div");
       orb.className = "project-visual-orb";
+
+      const topRow = document.createElement("div");
+      topRow.className = "project-visual-top";
       const tag = document.createElement("span");
       tag.className = "project-slot-tag";
       tag.textContent = item.slotLabel;
+      topRow.appendChild(tag);
+
+      if (item.domain) {
+        const dom = document.createElement("span");
+        dom.className = "project-domain-pill";
+        dom.textContent = item.domain;
+        topRow.appendChild(dom);
+      }
+
+      const centerBrand = document.createElement("div");
+      centerBrand.className = "project-logo-stage";
+      if (item.logoUrl) {
+        const pedestal = document.createElement("span");
+        pedestal.className = "project-logo-pedestal";
+        const logoImg = document.createElement("img");
+        logoImg.src = item.logoUrl;
+        logoImg.width = 56;
+        logoImg.height = 56;
+        logoImg.alt = `Logo website ${item.title.split("—")[0].trim()}`;
+        logoImg.className = "project-logo-img";
+        logoImg.loading = "lazy";
+        pedestal.appendChild(logoImg);
+        centerBrand.appendChild(pedestal);
+      }
+
       const code = document.createElement("code");
       code.className = "project-visual-code";
       code.textContent = item.codeHint;
-      visual.append(orb, tag, code);
+      visual.append(orb, topRow, centerBrand, code);
 
       const body = document.createElement("div");
       body.className = "project-body";
@@ -1656,7 +1709,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Modal Detail Proyek
   const projectModal = document.getElementById("projectModal");
   const modalBadge = document.getElementById("modalBadge");
+  const modalLogo = document.getElementById("modalLogo");
   const modalTitle = document.getElementById("modalTitle");
+  const modalDomain = document.getElementById("modalDomain");
   const modalDesc = document.getElementById("modalDesc");
   const modalFeatures = document.getElementById("modalFeatures");
   const modalTech = document.getElementById("modalTech");
@@ -1672,6 +1727,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (modalBadge) modalBadge.textContent = item.badge;
     if (modalTitle) modalTitle.textContent = item.title;
+    if (modalLogo) {
+      if (item.logoUrl) {
+        modalLogo.src = item.logoUrl;
+        modalLogo.alt = `Logo ${item.title}`;
+        modalLogo.hidden = false;
+      } else {
+        modalLogo.hidden = true;
+      }
+    }
+    if (modalDomain) {
+      if (item.domain) {
+        modalDomain.textContent = item.domain;
+        modalDomain.hidden = false;
+      } else {
+        modalDomain.hidden = true;
+      }
+    }
     if (modalDesc) modalDesc.textContent = item.desc || item.summary || "";
 
     if (modalFeatures) {
@@ -1806,6 +1878,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const getCommands = () => [
     {
       icon: "↗",
+      logoUrl: "./assets/logos/pencatat-keuangan.svg",
       title: "Buka Aplikasi: Pencatat Keuangan",
       sub: "pencatatkeuangan.pages.dev/#/hari-ini (Tab Baru)",
       tag: "Live App",
@@ -1814,6 +1887,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/pencatat-keuangan.svg",
       title: "Detail Arsitektur: Pencatat Keuangan",
       sub: "Lihat kapabilitas lengkap & arsitektur Liquid Glass",
       tag: "Karya",
@@ -1822,6 +1896,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "✂",
+      logoUrl: "./assets/logos/hapus-latar.svg",
       title: "Buka Aplikasi: HapusLatar (Remove BG)",
       sub: "Hapus latar gambar — mode Cerdas (AI) & Warna Polos",
       tag: "Live App",
@@ -1830,6 +1905,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/hapus-latar.svg",
       title: "Detail Proyek: HapusLatar",
       sub: "Lihat fitur & teknologi penghapus latar",
       tag: "Karya",
@@ -1838,6 +1914,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "▣",
+      logoUrl: "./assets/logos/kaca-carousel.svg",
       title: "Buka Aplikasi: KacaCarousel (8 Template Carousel)",
       sub: "Studio carousel 4, 5, & 6 foto — edit langsung & ekspor PNG",
       tag: "Live App",
@@ -1846,6 +1923,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/kaca-carousel.svg",
       title: "Detail Proyek: KacaCarousel",
       sub: "Lihat daftar 8 template & kapabilitas editor carousel",
       tag: "Karya",
@@ -1854,6 +1932,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "⎙",
+      logoUrl: "./assets/logos/pindai-kaca.svg",
       title: "Buka Aplikasi: PindaiKaca (Document Scanner & PDF)",
       sub: "Pemindai dokumen 4-titik perspektif, Magic Color, & ekspor PDF",
       tag: "Live App",
@@ -1862,6 +1941,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/pindai-kaca.svg",
       title: "Detail Proyek: PindaiKaca",
       sub: "Lihat arsitektur homografi 4-titik, pembersih bayangan, & PDF",
       tag: "Karya",
@@ -1870,6 +1950,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "☰",
+      logoUrl: "./assets/logos/kaca-rundown.svg",
       title: "Buka Aplikasi: KacaRundown (Pembuat Rundown Word)",
       sub: "3 template rundown, hitung jam otomatis, margin, & salin ke Word",
       tag: "Live App",
@@ -1878,6 +1959,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/kaca-rundown.svg",
       title: "Detail Proyek: KacaRundown",
       sub: "Lihat fitur 3 template rundown, sub-baris rowspan, & ekspor Word",
       tag: "Karya",
@@ -1886,6 +1968,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◇",
+      logoUrl: "./assets/logos/cari-preset.svg",
       title: "Buka Aplikasi: CariPreset (Preset 5 MB & XML)",
       sub: "Cari link preset Alight Motion & XML dari video TikTok / YouTube",
       tag: "Live App",
@@ -1900,6 +1983,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       icon: "◈",
+      logoUrl: "./assets/logos/cari-preset.svg",
       title: "Detail Proyek: CariPreset",
       sub: "Lihat alur ekstraksi preset 5 MB & XML dari caption, bio, dan komentar",
       tag: "Karya",
@@ -2096,8 +2180,18 @@ document.addEventListener("DOMContentLoaded", () => {
       left.className = "cmd-item-left";
 
       const ic = document.createElement("span");
-      ic.className = "cmd-icon";
-      ic.textContent = cmd.icon;
+      ic.className = cmd.logoUrl ? "cmd-icon has-logo" : "cmd-icon";
+      if (cmd.logoUrl) {
+        const img = document.createElement("img");
+        img.src = cmd.logoUrl;
+        img.width = 26;
+        img.height = 26;
+        img.alt = "";
+        img.className = "cmd-logo-img";
+        ic.appendChild(img);
+      } else {
+        ic.textContent = cmd.icon;
+      }
 
       const txt = document.createElement("div");
       txt.className = "cmd-text";

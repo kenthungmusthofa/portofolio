@@ -45,8 +45,9 @@
     rel="stylesheet"
   />
 
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="stylesheet" href="./style.css?v=20261217-touch2" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261224-logo" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg?v=20261224-logo" />
+  <link rel="stylesheet" href="./style.css?v=20261224-logo" />
 </head>
 <body>
   <a class="skip" href="#utama">Langsung ke isi utama</a>
@@ -193,7 +194,7 @@
     <div class="top-shell" id="topShell">
       <header class="top glass" id="navbar">
         <a class="brand" href="#beranda" aria-label="Haikal Fadhili — Kembali ke Beranda">
-          <img src="./assets/favicon.svg" width="36" height="36" alt="" />
+          <img src="./assets/favicon.svg?v=20261224-logo" width="36" height="36" alt="" />
           <span class="brand-text">Haikal Fadhili<span class="brand-dot">.</span></span>
         </a>
 
@@ -630,7 +631,21 @@
                 <span class="pill-badge">Vanilla ES Modules</span>
               </div>
 
-              <h3 class="featured-title">Pencatat Keuangan</h3>
+              <div class="featured-brand-head">
+                <span class="featured-logo-frame">
+                  <img
+                    src="./assets/logos/pencatat-keuangan.svg"
+                    width="54"
+                    height="54"
+                    alt="Logo website Pencatat Keuangan"
+                    class="featured-app-logo"
+                  />
+                </span>
+                <div class="featured-brand-copy">
+                  <h3 class="featured-title">Pencatat Keuangan</h3>
+                  <span class="featured-domain">pencatatkeuangan.pages.dev</span>
+                </div>
+              </div>
 
               <p class="featured-desc">
                 Aplikasi untuk mencatat pemasukan dan pengeluaran harian dalam Rupiah. Bisa dipasang di HP
@@ -781,7 +796,14 @@
                       id="mockupUrlLink"
                       title="Buka halaman ini di tab baru"
                     >
-                      <span class="url-lock" aria-hidden="true">&#9679;</span>
+                      <img
+                        src="./assets/logos/pencatat-keuangan.svg"
+                        width="16"
+                        height="16"
+                        alt=""
+                        class="browser-site-logo"
+                        aria-hidden="true"
+                      />
                       <span id="mockupUrlText">pencatatkeuangan.pages.dev/#/hari-ini</span>
                       <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
                     </a>
@@ -956,7 +978,7 @@
                   rel="noopener noreferrer"
                   class="btn social-btn"
                 >
-                  <svg class="ikon" aria-hidden="true"><use href="#i-external" /></svg>
+                  <img src="./assets/logos/pencatat-keuangan.svg" width="18" height="18" alt="" class="social-btn-logo" aria-hidden="true" />
                   <span>Pencatat Keuangan Live</span>
                 </a>
                 <a
@@ -1016,6 +1038,7 @@
     <!-- ================= FOOTER ================= -->
     <footer class="foot">
       <div class="foot-left">
+        <img src="./assets/favicon.svg?v=20261224-logo" width="24" height="24" alt="" class="foot-logo" aria-hidden="true" />
         <span>&copy; <span id="yearNow"></span> <strong>Haikal Fadhili</strong>. Dibuat dengan HTML, CSS &amp; JavaScript.</span>
       </div>
       <div class="foot-right">
@@ -1066,7 +1089,21 @@
         </button>
       </div>
 
-      <h3 class="modal-title" id="modalTitle">Judul Proyek</h3>
+      <div class="modal-brand-head">
+        <img
+          src="./assets/logos/pencatat-keuangan.svg"
+          width="50"
+          height="50"
+          alt=""
+          class="modal-project-logo"
+          id="modalLogo"
+          hidden
+        />
+        <div class="modal-brand-copy">
+          <h3 class="modal-title" id="modalTitle">Judul Proyek</h3>
+          <span class="modal-domain" id="modalDomain" hidden></span>
+        </div>
+      </div>
       <p class="modal-desc" id="modalDesc"></p>
 
       <div class="modal-block">
@@ -1235,7 +1272,7 @@
   <!-- Toast Kapsul Melayang -->
   <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js?v=20261218-preset1"></script>
+  <script src="./script.js?v=20261224-logo"></script>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9a03b62e26584959b34379ea101f2840"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

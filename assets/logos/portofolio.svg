@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hfBg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22b8cf"/>
+      <stop offset="50%" stop-color="#0f5c73"/>
+      <stop offset="100%" stop-color="#072231"/>
+    </linearGradient>
+    <radialGradient id="hfGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(49 14) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hfRim" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="hfPillarA" x1="14" y1="15" x2="34" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="hfPillarB" x1="30" y1="15" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hfBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hfGlow)"/>
+  <path d="M8 14C16 7 31 5 48 8" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.4" stroke="url(#hfRim)" stroke-width="1.25"/>
+
+  <rect x="11.5" y="13.5" width="41" height="37" rx="11" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+
+  <rect x="15.5" y="17.5" width="5.6" height="29" rx="2.8" fill="url(#hfPillarA)"/>
+  <path d="M18.5 32H32.5" stroke="url(#hfPillarA)" stroke-width="5.2" stroke-linecap="round"/>
+  <rect x="29.5" y="17.5" width="5.6" height="29" rx="2.8" fill="url(#hfPillarA)"/>
+
+  <path d="M35.1 20.3H47.2" stroke="url(#hfPillarB)" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M35.1 32H44.2" stroke="url(#hfPillarB)" stroke-width="5.2" stroke-linecap="round"/>
+
+  <path d="M47.2 41.2L50.6 44.6L47.2 48L43.8 44.6Z" fill="#67e8f9"/>
+  <path d="M47.2 41.2L50.6 44.6L47.2 48L43.8 44.6Z" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.8"/>
+</svg>

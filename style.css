@@ -2003,11 +2003,51 @@ nav[data-aktif="ya"] .nav-indikator {
   background: currentColor;
 }
 
+.featured-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.featured-logo-frame {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--isi-halus);
+  box-shadow:
+    inset 0 1px 0 var(--kilau),
+    0 12px 26px -10px var(--bayang-pekat);
+}
+
+.featured-app-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: block;
+}
+
+.featured-brand-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
 .featured-title {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 780;
   letter-spacing: -0.04em;
-  line-height: 1.1;
+  line-height: 1.08;
+}
+
+.featured-domain {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--brand);
+  letter-spacing: 0.01em;
 }
 
 .featured-desc {
@@ -2254,9 +2294,12 @@ nav[data-aktif="ya"] .nav-indikator {
   white-space: nowrap;
 }
 
-.url-lock {
-  color: #22c55e;
-  font-size: 0.58rem;
+.browser-site-logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4.5px;
+  flex: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .browser-url .ikon {
@@ -2419,16 +2462,21 @@ nav[data-aktif="ya"] .nav-indikator {
 
 .project-visual {
   position: relative;
-  height: 168px;
+  height: 182px;
   border-radius: 19px;
   overflow: hidden;
-  padding: 16px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background:
-    radial-gradient(90% 90% at 15% 10%, rgba(255, 255, 255, 0.22), transparent 65%),
-    linear-gradient(130deg, color-mix(in srgb, var(--tint-a) 78%, transparent), color-mix(in srgb, var(--tint-b) 66%, transparent));
+    radial-gradient(85% 95% at 15% 10%, rgba(255, 255, 255, 0.24), transparent 65%),
+    linear-gradient(
+      132deg,
+      color-mix(in srgb, var(--proj-tint-a, var(--tint-a)) 84%, transparent),
+      color-mix(in srgb, var(--proj-tint-b, var(--tint-b)) 80%, #06131c)
+    );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
   color: #ffffff;
 }
 
@@ -2436,28 +2484,90 @@ nav[data-aktif="ya"] .nav-indikator {
   position: absolute;
   right: -24px;
   bottom: -32px;
-  width: 140px;
-  height: 140px;
+  width: 144px;
+  height: 144px;
   border-radius: var(--radius-round);
-  border: 14px solid rgba(255, 255, 255, 0.16);
+  border: 14px solid rgba(255, 255, 255, 0.13);
   pointer-events: none;
+}
+
+.project-visual-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .project-slot-tag {
   width: fit-content;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
 
-.project-visual-code {
+.project-domain-pill {
+  max-width: 56%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 15, 24, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  opacity: 0.86;
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.project-logo-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-block: 2px;
+}
+
+.project-logo-pedestal {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 28px -10px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform var(--durasi-sedang) var(--ease-pegas);
+}
+
+.project-card:hover .project-logo-pedestal {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.project-logo-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: block;
+}
+
+.project-visual-code {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  opacity: 0.9;
 }
 
 .project-body {
@@ -2635,6 +2745,27 @@ nav[data-aktif="ya"] .nav-indikator {
   min-height: 42px;
   padding: 8px 16px;
   font-size: 0.85rem;
+}
+
+.social-btn-logo {
+  width: 19px;
+  height: 19px;
+  border-radius: 5.5px;
+  flex: none;
+}
+
+.foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.foot-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  flex: none;
+  box-shadow: 0 3px 10px -3px var(--bayang-pekat);
 }
 
 .contact-form {
@@ -2832,10 +2963,38 @@ nav[data-aktif="ya"] .nav-indikator {
   gap: 12px;
 }
 
+.modal-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-project-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  flex: none;
+  box-shadow: 0 10px 22px -8px var(--bayang-pekat);
+}
+
+.modal-brand-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
 .modal-title {
-  font-size: 1.48rem;
+  font-size: 1.44rem;
   font-weight: 770;
   letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.modal-domain {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--brand);
 }
 
 .modal-desc {
@@ -2996,6 +3155,18 @@ nav[data-aktif="ya"] .nav-indikator {
   background: var(--isi-halus);
   font-size: 0.92rem;
   flex: none;
+}
+
+.cmd-icon.has-logo {
+  background: transparent;
+  padding: 0;
+}
+
+.cmd-logo-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: block;
 }
 
 .cmd-text {

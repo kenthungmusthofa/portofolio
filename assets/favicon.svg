@@ -1,24 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="hfBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2ea6bc"/>
-      <stop offset="52%" stop-color="#146378"/>
-      <stop offset="100%" stop-color="#0d394c"/>
+    <linearGradient id="hfBg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22b8cf"/>
+      <stop offset="50%" stop-color="#0f5c73"/>
+      <stop offset="100%" stop-color="#072231"/>
     </linearGradient>
-    <linearGradient id="hfRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8fdfee" stop-opacity="0.55"/>
+    <radialGradient id="hfGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(49 14) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hfRim" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.62"/>
     </linearGradient>
-    <linearGradient id="hfGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#bfeff8" stop-opacity="0.72"/>
+    <linearGradient id="hfPillarA" x1="14" y1="15" x2="34" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="hfPillarB" x1="30" y1="15" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.82"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#hfBg)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="17.5" fill="none" stroke="url(#hfRim)" stroke-width="1.2"/>
-  <circle cx="48" cy="15" r="11" fill="#8fdfee" opacity="0.22"/>
-  <!-- Monogram HF artistik berlapis prisma kaca -->
-  <path d="M17 18v28M30 18v28M17 32h13" fill="none" stroke="url(#hfGlass)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M38 46V23a5 5 0 0 1 5-5h6M38 32h9" fill="none" stroke="#8fdfee" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Tile Dasar Liquid Glass -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hfBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hfGlow)"/>
+  <path d="M8 14C16 7 31 5 48 8" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.4" stroke="url(#hfRim)" stroke-width="1.25"/>
+
+  <!-- Lapisan Kaca Refraksi Belakang -->
+  <rect x="11.5" y="13.5" width="41" height="37" rx="11" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+
+  <!-- Monogram Prismatic HF: Pilar H menyatu dengan sayap optik F -->
+  <!-- Batang kiri H -->
+  <rect x="15.5" y="17.5" width="5.6" height="29" rx="2.8" fill="url(#hfPillarA)"/>
+  <!-- Jembatan miring prismatik H -->
+  <path d="M18.5 32H32.5" stroke="url(#hfPillarA)" stroke-width="5.2" stroke-linecap="round"/>
+  <!-- Pilar tengah bersama (kanan H / poros kaca) -->
+  <rect x="29.5" y="17.5" width="5.6" height="29" rx="2.8" fill="url(#hfPillarA)"/>
+
+  <!-- Sayap atas & tengah F berlapis kaca cyan -->
+  <path d="M35.1 20.3H47.2" stroke="url(#hfPillarB)" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M35.1 32H44.2" stroke="url(#hfPillarB)" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- Titik Berlian Signature (Haikal Fadhili.) -->
+  <path d="M47.2 41.2L50.6 44.6L47.2 48L43.8 44.6Z" fill="#67e8f9"/>
+  <path d="M47.2 41.2L50.6 44.6L47.2 48L43.8 44.6Z" stroke="#ffffff" stroke-opacity="0.8" stroke-width="0.8"/>
 </svg>

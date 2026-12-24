@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hlBg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c6cff"/>
+      <stop offset="52%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#1b1742"/>
+    </linearGradient>
+    <radialGradient id="hlGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 14) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hlRim" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="hlSubject" x1="16" y1="15" x2="44" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.92"/>
+    </linearGradient>
+    <clipPath id="hlLeftHalf">
+      <rect x="12" y="13" width="20" height="38" rx="4"/>
+    </clipPath>
+    <clipPath id="hlRightHalf">
+      <rect x="32" y="13" width="20" height="38" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- Tile Dasar Indigo-Prism Liquid Glass -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hlBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#hlGlow)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.4" stroke="url(#hlRim)" stroke-width="1.25"/>
+
+  <!-- Bingkai Kanvas Utama -->
+  <rect x="12" y="13" width="40" height="38" rx="9" fill="#0f0c29" fill-opacity="0.32"/>
+
+  <!-- Sisi Kiri: Latar Foto Asli (Berwarna Solid Halus) -->
+  <g clip-path="url(#hlLeftHalf)">
+    <rect x="12" y="13" width="20" height="38" fill="#a5b4fc" fill-opacity="0.28"/>
+  </g>
+
+  <!-- Sisi Kanan: Papan Catur Transparansi PNG -->
+  <g clip-path="url(#hlRightHalf)" fill="#67e8f9">
+    <rect x="32" y="13" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="45.4" y="13" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="38.7" y="19.4" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="32" y="25.8" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="45.4" y="25.8" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="38.7" y="32.2" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="32" y="38.6" width="6.7" height="6.4" fill-opacity="0.34"/>
+    <rect x="45.4" y="38.6" width="6.7" height="6.4" fill-opacity="0.34"/>
+  </g>
+
+  <rect x="12" y="13" width="40" height="38" rx="9" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.2"/>
+
+  <!-- Objek Utama yang Terpotong Bersih -->
+  <circle cx="32" cy="24.2" r="5.8" fill="url(#hlSubject)"/>
+  <path d="M20.5 44C20.5 37.8 25.4 33.6 32 33.6C38.6 33.6 43.5 37.8 43.5 44C43.5 45.4 42.4 46.5 41 46.5H23C21.6 46.5 20.5 45.4 20.5 44Z" fill="url(#hlSubject)"/>
+
+  <!-- Garis Slider Before/After + Handle Geser Presisi + Sparkle AI -->
+  <line x1="32" y1="10.5" x2="32" y2="53.5" stroke="#67e8f9" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="32" cy="40.5" r="4.6" fill="#312e81" stroke="#67e8f9" stroke-width="1.5"/>
+  <path d="M30.7 39.2L29.4 40.5L30.7 41.8M33.3 39.2L34.6 40.5L33.3 41.8" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.5 14.5L47.7 17.3L50.5 18.5L47.7 19.7L46.5 22.5L45.3 19.7L42.5 18.5L45.3 17.3Z" fill="#ffffff"/>
+</svg>
