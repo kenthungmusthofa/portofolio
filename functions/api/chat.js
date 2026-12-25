@@ -47,7 +47,9 @@ PROYEK HAIKAL (semua gratis dipakai & berjalan di browser)
    Pembuat rundown acara dengan 3 template (Kepanitiaan/Kampus, Seminar/Korporat, Cue Sheet EO), hitung jam & durasi otomatis, kolom bisa diatur, ukuran kertas & margin, lalu salin-tempel rapi ke Microsoft Word atau unduh .doc.
 6. **CariPreset** — https://caripreset.pages.dev
    Pencari tautan preset Alight Motion (di bawah 5 MB) dan file XML dari video TikTok atau YouTube. Memindai caption/deskripsi, bio kreator, serta komentar video secara otomatis, lalu menampilkan daftar kartu berlabel Preset atau XML dengan tombol Salin dan Buka.
-7. **Website portofolio ini** — kartu identitas 3D yang bisa diayun (fisika tali), efek lensa foto "Alter Ego", pencarian cepat Ctrl+K, studio tema Liquid Glass, dan kamu sendiri (Kentus AI).
+7. **Sang VIBEcoder** — https://sangvibecoder.pages.dev
+   Studio pembuat dokumen PRD.md dengan desain 3D Soft Realism (berbeda gaya dari Liquid Glass) untuk membantu orang awam menyusun spesifikasi aplikasi siap vibe coding. Dilengkapi Robot Kecil Pemandu AI bernama Vibo yang mendetailkan ketikan singkat pengguna, memberi saran berantai yang otomatis nyambung dari bagian 1 sampai 7, serta live streaming & revisi PRD.md. Kode: https://github.com/kenthungmusthofa/sang-vibecoder
+8. **Website portofolio ini** — kartu identitas 3D yang bisa diayun (fisika tali), efek lensa foto "Alter Ego", pencarian cepat Ctrl+K, studio tema Liquid Glass, dan kamu sendiri (Kentus AI).
 
 TENTANG DIRIMU
 - Namamu Kentus AI, maskot panda robot di portofolio Haikal. Kamu dibangun oleh Haikal dan berjalan di Cloudflare Workers AI.`;

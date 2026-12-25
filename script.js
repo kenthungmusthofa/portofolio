@@ -198,6 +198,40 @@ const PORTFOLIO_CONFIG = {
       liveLabel: "Buka CariPreset",
       repoUrl: "https://github.com/kenthungmusthofa/caripreset",
     },
+    {
+      id: "sang-vibecoder",
+      category: "dokumen",
+      cardStyle: "variant-soft-3d",
+      slotLabel: "06 · AI PRD STUDIO · 3D SOFT",
+      codeHint: "Robot Vibo AI · 7 bagian berantai · PRD.md",
+      badge: "3D Soft Realism · AI PRD & Vibe-Coding Studio",
+      title: "Sang VIBEcoder — Pembuat PRD.md Dipandu Robot AI",
+      logoUrl: "./assets/logos/sang-vibecoder.svg",
+      domain: "sangvibecoder.pages.dev",
+      tintA: "#3B2BD9",
+      tintB: "#F2A93B",
+      summary:
+        "Studio pembuat dokumen PRD.md berdesain 3D Soft Realism untuk orang awam: dipandu Robot Kecil AI Vibo yang mendetailkan ketikan singkat & memberi saran berantai antar langkah hingga siap untuk vibe coding.",
+      desc:
+        "Berbeda gaya visual dari seri Liquid Glass, Sang VIBEcoder mengusung estetika 3D Soft Realism (permukaan taktil krem hangat, bola 3D indigo-madu, dan tombol pil timbul). Dirancang agar pengguna non-teknis cukup menceritakan ide aplikasi dengan bahasa sehari-hari dalam 7 langkah, dibimbing langsung oleh Robot Kecil AI bernama Vibo hingga menjadi file PRD.md matang siap bangun.",
+      features: [
+        "Robot Kecil Pemandu AI (Vibo): mendampingi pengguna awam di setiap langkah dengan penjelasan bahasa santai, 3 inspirasi ide kontekstual, dan kotak tanya-jawab langsung.",
+        "Analisis & Detailkan Ketikan Singkat: pengguna cukup mengetik 1 kalimat kasar, lalu AI menganalisis dan mengembangkannya menjadi spesifikasi produk yang tajam.",
+        "Saran Otomatis Berantai (Langkah 1 → 7): saat berpindah langkah, Vibo otomatis membaca jawaban sebelumnya dan menyodorkan saran yang langsung nyambung.",
+        "Markdown Siap Vibe Coding: menghasilkan dokumen PRD.md lengkap dengan User Stories, Functional Requirements, Scope, serta Panduan Eksekusi Vibe Coding + revisi AI live streaming.",
+      ],
+      tech: [
+        "3D Soft Realism UI",
+        "Gemini 3.5 SSE Stream",
+        "Cloudflare Pages Functions",
+        "Zero-XSS Markdown",
+      ],
+      liveUrl: "https://sangvibecoder.pages.dev/",
+      localUrl: "../sang-vibecoder/public/",
+      localTestHost: "sang-vibecoder.test",
+      liveLabel: "Buka Sang VIBEcoder",
+      repoUrl: "https://github.com/kenthungmusthofa/sang-vibecoder",
+    },
   ],
 };
 
@@ -1592,7 +1626,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     items.forEach((item) => {
       const card = document.createElement("article");
-      card.className = "project-card glass reveal visible";
+      card.className = `project-card glass reveal visible${item.cardStyle ? ` ${item.cardStyle}` : ""}`;
       card.dataset.category = item.category;
 
       const visual = document.createElement("div");
@@ -1989,6 +2023,30 @@ document.addEventListener("DOMContentLoaded", () => {
       tag: "Karya",
       kw: "detail caripreset preset xml 5mb tiktok youtube",
       run: () => openProjectModal("cari-preset"),
+    },
+    {
+      icon: "✦",
+      logoUrl: "./assets/logos/sang-vibecoder.svg",
+      title: "Buka Aplikasi: Sang VIBEcoder (Pembuat PRD.md + Robot AI Vibo)",
+      sub: "Studio 3D Soft Realism — ubah ide awam jadi PRD.md siap vibe coding",
+      tag: "Live App",
+      kw: "sang vibecoder prd markdown vibo robot ai vibe coding 3d soft realism dokumen aplikasi",
+      run: () =>
+        window.open(
+          resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "sang-vibecoder")) ||
+            "https://sangvibecoder.pages.dev/",
+          "_blank",
+          "noopener,noreferrer"
+        ),
+    },
+    {
+      icon: "◈",
+      logoUrl: "./assets/logos/sang-vibecoder.svg",
+      title: "Detail Proyek: Sang VIBEcoder",
+      sub: "Lihat gaya 3D Soft Realism, alur saran berantai Vibo AI, & generator PRD.md",
+      tag: "Karya",
+      kw: "detail sang vibecoder prd vibo robot ai 3d soft realism",
+      run: () => openProjectModal("sang-vibecoder"),
     },
     {
       icon: "✦",
@@ -2676,6 +2734,21 @@ document.addEventListener("DOMContentLoaded", () => {
         }),
       },
       {
+        keywords: ["vibecoder", "vibe", "prd", "vibo", "markdown", "spesifikasi", "soft", "realism"],
+        reply: () => ({
+          text: `Sang VIBEcoder adalah studio pembuat dokumen PRD.md karya Haikal dengan gaya visual 3D Soft Realism (berbeda dari seri Liquid Glass). Pengunjung awam cukup menjawab 7 pertanyaan santai dibimbing Robot Kecil AI Vibo yang otomatis mendetailkan ketikan singkat dan menyambungkan saran dari langkah 1 sampai 7 hingga menjadi file PRD.md siap pakai untuk vibe coding!`,
+          actions: [
+            {
+              label: "Buka Sang VIBEcoder ↗",
+              href:
+                resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "sang-vibecoder")) ||
+                "https://sangvibecoder.pages.dev/",
+            },
+            { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("sang-vibecoder"); } },
+          ],
+        }),
+      },
+      {
         keywords: ["skill", "keahlian", "teknologi", "stack", "bahasa", "kode", "pwa", "javascript", "css"],
         reply: () => ({
           text: `Haikal berfokus pada rekayasa antarmuka & aplikasi web modern: Semantic HTML5, CSS3 tingkat lanjut (Liquid Glass, SVG optical filters, kurva pegas linear, fluid grid), JavaScript ES Modules & TypeScript, arsitektur Offline-First PWA (Service Worker, Web Locks API), serta optimasi performa lintas perangkat.`,
@@ -2762,7 +2835,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return {
       score: 0,
-      text: `Maaf${greetName}, koneksi ke otak AI-ku sedang terganggu, jadi untuk sementara aku hanya bisa menjawab seputar Haikal: proyek-proyeknya (Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca, KacaRundown, CariPreset), keahlian, dan cara menghubunginya. Coba tanyakan lagi sebentar lagi ya!`,
+      text: `Maaf${greetName}, koneksi ke otak AI-ku sedang terganggu, jadi untuk sementara aku hanya bisa menjawab seputar Haikal: proyek-proyeknya (Pencatat Keuangan, HapusLatar, KacaCarousel, PindaiKaca, KacaRundown, CariPreset, Sang VIBEcoder), keahlian, dan cara menghubunginya. Coba tanyakan lagi sebentar lagi ya!`,
       actions: [
         {
           label: "Buka Command Palette (Ctrl+K)",

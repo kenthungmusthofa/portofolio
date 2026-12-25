@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- Latar 3D Soft Realism: Krem Susu Hangat & Cahaya Lembut -->
+    <linearGradient id="svTile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="52%" stop-color="#FBF6E6"/>
+      <stop offset="100%" stop-color="#ECE3CA"/>
+    </linearGradient>
+    <!-- Bola 3D Indigo untuk Kepala Robot Vibo -->
+    <radialGradient id="svHead" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 24) rotate(52) scale(28)">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="22%" stop-color="#CFC8FF"/>
+      <stop offset="62%" stop-color="#5B4DF0"/>
+      <stop offset="100%" stop-color="#281AB2"/>
+    </radialGradient>
+    <!-- Bola 3D Madu Hangat (Antena & Lencana 7) -->
+    <radialGradient id="svHoney" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 11) rotate(55) scale(8)">
+      <stop offset="0%" stop-color="#FFF8E3"/>
+      <stop offset="35%" stop-color="#FFD07A"/>
+      <stop offset="100%" stop-color="#C8780A"/>
+    </radialGradient>
+    <radialGradient id="svBadge" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 43) rotate(55) scale(13)">
+      <stop offset="0%" stop-color="#FFF8E3"/>
+      <stop offset="32%" stop-color="#F7BA52"/>
+      <stop offset="100%" stop-color="#B86B07"/>
+    </radialGradient>
+    <filter id="svShadow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#24178F" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Permukaan Taktil Krem 3D Soft Realism -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#svTile)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" stroke="#1A1247" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M9 6.5H55" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Kepala Robot Kecil AI Vibo -->
+  <g filter="url(#svShadow)">
+    <line x1="31" y1="13" x2="31" y2="19" stroke="#3B2BD9" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="31" cy="11.5" r="4.3" fill="url(#svHoney)"/>
+    <rect x="14" y="18" width="34" height="28" rx="11" fill="url(#svHead)"/>
+    <rect x="18.5" y="24.5" width="25" height="15" rx="6.5" fill="#140E38"/>
+    <!-- Mata Bercahaya Ramah Vibo -->
+    <rect x="24.2" y="28.5" width="3.8" height="6.8" rx="1.9" fill="#7CE7FF"/>
+    <circle cx="25.5" cy="30.2" r="1" fill="#FFFFFF"/>
+    <rect x="34" y="28.5" width="3.8" height="6.8" rx="1.9" fill="#7CE7FF"/>
+    <circle cx="35.3" cy="30.2" r="1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Keping Taktil Madu Angka "7" (7 Bagian PRD) -->
+  <circle cx="48.5" cy="46.5" r="8.8" fill="url(#svBadge)"/>
+  <path d="M45.8 43.3H51.3L47.7 50.3" stroke="#1A1247" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
