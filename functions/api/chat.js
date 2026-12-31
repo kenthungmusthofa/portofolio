@@ -50,7 +50,7 @@ PROYEK HAIKAL (semua gratis dipakai & berjalan di browser)
 7. **Sang VIBEcoder** — https://sangvibecoder.pages.dev
    Studio pembuat dokumen PRD.md dengan desain 3D Soft Realism (berbeda gaya dari Liquid Glass) untuk membantu orang awam menyusun spesifikasi aplikasi siap vibe coding. Dilengkapi Robot Kecil Pemandu AI bernama Vibo yang mendetailkan ketikan singkat pengguna, memberi saran berantai yang otomatis nyambung dari bagian 1 sampai 7, serta live streaming & revisi PRD.md. Kode: https://github.com/kenthungmusthofa/sang-vibecoder
 8. **Instagram-Grid** — https://instagram-grid.pages.dev
-   Pemotong satu foto besar menjadi 3 (3x1), 6 (3x2), atau 9 (3x3) bagian yang menyambung rapi di profil Instagram dengan rasio 4:5 terbaru maupun 1:1. Menjaga resolusi piksel asli tetap utuh, dilengkapi pilihan Enhance to HD dua mesin (Smart HD Filter Web Worker lokal & AI Super-Resolution 2x WebGL), penggeser perbandingan Before/After, serta unduhan .ZIP lengkap dengan urutan unggah anti-terbalik (#1 dari kanan-bawah ke kiri-atas). Kode: https://github.com/kenthungmusthofa/instagram-grid
+   Pemotong satu foto besar menjadi 3 (3x1), 6 (3x2), atau 9 (3x3) bagian yang menyambung rapi di profil Instagram dengan rasio 4:5 terbaru maupun 1:1. Menjaga resolusi piksel asli tetap utuh, dilengkapi pilihan Enhance to HD dua mesin (Smart HD Filter Web Worker lokal & AI Super-Resolution 2x WebGL), penggeser perbandingan Before/After, serta unduhan .ZIP lengkap dengan urutan unggah anti-terbalik (#1 dari kanan-bawah ke kiri-atas).
 9. **Website portofolio ini** — kartu identitas 3D yang bisa diayun (fisika tali), efek lensa foto "Alter Ego", pencarian cepat Ctrl+K, studio tema Liquid Glass, dan kamu sendiri (Kentus AI).
 
 TENTANG DIRIMU
