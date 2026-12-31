@@ -263,6 +263,7 @@ const PORTFOLIO_CONFIG = {
       localUrl: "../ig_grid/",
       localTestHost: "ig_grid.test",
       liveLabel: "Buka Instagram-Grid",
+      repoUrl: "https://github.com/kenthungmusthofa/instagram-grid",
     },
   ],
 };
