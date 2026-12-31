@@ -22,9 +22,11 @@
       const tema = saved.tema === "terang" || saved.tema === "gelap" ? saved.tema : (sysDark ? "gelap" : "terang");
       const latar = ["lautan", "hutan", "senja", "malam"].includes(saved.latar) ? saved.latar : "lautan";
       const ua = navigator.userAgent || "";
+      const isMobileTouch = Boolean(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse), (max-width: 900px)").matches);
       const isChromium = (Boolean(window.chrome) || /Chrome\/|Chromium\/|CriOS\/|Edg\//.test(ua)) && !/Firefox\/|FxiOS\//.test(ua);
-      const canRefract = typeof CSS !== "undefined" && CSS.supports && CSS.supports("backdrop-filter", "url(#refraksi)") && isChromium;
-      const lowPower = (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+      const canRefract = !isMobileTouch && typeof CSS !== "undefined" && CSS.supports && CSS.supports("backdrop-filter", "url(#refraksi)") && isChromium;
+      const lowPower = isMobileTouch ||
+                       (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
                        (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
       if (lowPower) root.dataset.ringan = "ya";
       const pilihanKaca = ["otomatis", "clear", "frosted", "blur"].includes(saved.kaca) ? saved.kaca : "otomatis";
@@ -43,11 +45,19 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261225-vibe" />
-  <link rel="apple-touch-icon" href="./assets/favicon.svg?v=20261225-vibe" />
-  <link rel="stylesheet" href="./style.css?v=20261225-vibe" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261231-iggrid" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg?v=20261231-iggrid" />
+  <link rel="stylesheet" href="./style.css?v=20261231-iggrid" />
 </head>
 <body>
   <a class="skip" href="#utama">Langsung ke isi utama</a>
@@ -449,6 +459,8 @@
                       data-profile-photo
                       width="768"
                       height="1024"
+                      fetchpriority="high"
+                      decoding="async"
                       draggable="false"
                     />
                     <div class="id-photo-alter-layer" id="idPhotoAlterLayer" aria-hidden="true">
@@ -459,6 +471,7 @@
                         data-alter-photo
                         width="768"
                         height="1024"
+                        decoding="async"
                         draggable="false"
                       />
                     </div>
@@ -511,7 +524,8 @@
                   data-profile-photo
                   width="768"
                   height="1024"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   draggable="false"
                 />
                 <div class="lens-vignette" aria-hidden="true"></div>
@@ -535,7 +549,8 @@
                   data-alter-photo
                   width="768"
                   height="1024"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   draggable="false"
                 />
                 <div class="lens-vignette lens-vignette-alter" aria-hidden="true"></div>
@@ -816,6 +831,8 @@
                       id="featuredDesktopImg"
                       width="1424"
                       height="900"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -830,6 +847,8 @@
                       id="featuredMobileImg"
                       width="585"
                       height="1266"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
@@ -1253,6 +1272,7 @@
       <button type="button" class="ai-chip" data-q="Ceritakan tentang KacaRundown">KacaRundown</button>
       <button type="button" class="ai-chip" data-q="Ceritakan tentang CariPreset untuk cari preset 5 MB dan XML">CariPreset</button>
       <button type="button" class="ai-chip" data-q="Ceritakan tentang Sang VIBEcoder pembuat PRD.md dengan Robot Vibo">Sang VIBEcoder</button>
+      <button type="button" class="ai-chip" data-q="Ceritakan tentang Instagram-Grid pemotong foto grid profil dan Enhance HD">Instagram-Grid</button>
     </div>
 
     <form class="ai-form" id="aiForm">
@@ -1273,7 +1293,7 @@
   <!-- Toast Kapsul Melayang -->
   <div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js?v=20261225-vibe"></script>
+  <script src="./script.js?v=20261231-iggrid"></script>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9a03b62e26584959b34379ea101f2840"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

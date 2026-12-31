@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="igBg" x1="4" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1496ad"/>
+      <stop offset="52%" stop-color="#0d596b"/>
+      <stop offset="100%" stop-color="#072733"/>
+    </linearGradient>
+    <radialGradient id="igGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 12) rotate(135) scale(28)">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="igRim" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8fdfee" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#igBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#igGlow)"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="16.4" stroke="url(#igRim)" stroke-width="1.25"/>
+
+  <!-- Bingkai Grid 3x3 Menyambung dengan Lanskap Panorama Utuh -->
+  <g>
+    <rect x="12" y="12" width="40" height="40" rx="7" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="23.5" cy="22.5" r="3.4" fill="#fde68a"/>
+    <path d="M13 42.5L23.5 31L32.5 39.5L40.5 32.5L51 43.5V49.5C51 50.6 50.1 51.5 49 51.5H15C13.9 51.5 13 50.6 13 49.5V42.5Z" fill="#ffffff" fill-opacity="0.88"/>
+    <!-- Garis Potong Grid 3x3 -->
+    <line x1="25.33" y1="12.5" x2="25.33" y2="51.5" stroke="#082f3a" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <line x1="38.67" y1="12.5" x2="38.67" y2="51.5" stroke="#082f3a" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <line x1="12.5" y1="25.33" x2="51.5" y2="25.33" stroke="#082f3a" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <line x1="12.5" y1="38.67" x2="51.5" y2="38.67" stroke="#082f3a" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Penanda Sudut Fokus HD -->
+  <path d="M44.5 9.5H51.5C53.2 9.5 54.5 10.8 54.5 12.5V19.5" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
+</svg>

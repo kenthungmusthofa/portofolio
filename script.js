@@ -232,6 +232,39 @@ const PORTFOLIO_CONFIG = {
       liveLabel: "Buka Sang VIBEcoder",
       repoUrl: "https://github.com/kenthungmusthofa/sang-vibecoder",
     },
+    {
+      id: "instagram-grid",
+      category: "foto",
+      slotLabel: "07 · PEMOTONG GRID & HD",
+      codeHint: "grid 3, 6, 9 · rasio 4:5 & 1:1 · Enhance HD",
+      badge: "Foto & Desain · Pemotong Grid Instagram",
+      title: "Instagram-Grid — Pemotong Foto Grid & Enhance HD",
+      logoUrl: "./assets/logos/instagram-grid.svg",
+      domain: "instagram-grid.pages.dev",
+      tintA: "#1496ad",
+      tintB: "#072733",
+      summary:
+        "Memotong satu foto besar menjadi 3, 6, atau 9 bagian yang menyambung rapi di profil Instagram (rasio 4:5 terbaru & 1:1), lengkap dengan penjaga resolusi asli dan pilihan Enhance to HD.",
+      desc:
+        "Studio pemotong foto grid profil Instagram yang berjalan 100% lokal di browser. Pengguna cukup mengunggah satu foto besar, memilih susunan 3 (3x1), 6 (3x2), atau 9 (3x3) bagian pada rasio profil 4:5 maupun 1:1, menjaga resolusi piksel aslinya tetap utuh, serta mengaktifkan Enhance HD bila foto kurang tajam sebelum mengunduh paket .ZIP lengkap dengan urutan unggah anti-terbalik.",
+      features: [
+        "Grid 3, 6, & 9 Bagian Menyambung: mendukung rasio keping 4:5 potret profil Instagram terbaru maupun 1:1 persegi klasik, dilengkapi simulasi tampilan kisi profil 3 kolom.",
+        "Jaga Resolusi Tetap Utuh: memotong langsung dari piksel asli foto tanpa penurunan kualitas (PNG lossless atau JPG 95%), disertai opsi kunci standar tajam Instagram 1080 px dan Ultra HD 1440 px.",
+        "Dua Mesin Enhance to HD Opsional: tersedia Smart HD Filter Cepat (Web Worker lokal untuk denoise permukaan, unsharp mask luminansi, & mikro-kontras) serta AI Super-Resolution 2x (WebGL RDN DIV2K) dengan penggeser perbandingan Before/After 200%.",
+        "Urutan Unggah Anti-Terbalik & Arsip .ZIP Luring: setiap potongan diberi nomor giliran posting (#1 dari kanan-bawah hingga terakhir di kiri-atas) dan dikemas ke .ZIP bersama panduan teks urutan unggah.",
+      ],
+      tech: [
+        "WebGL RDN 2x AI",
+        "Web Worker HD Filter",
+        "Canvas 2D Slicer",
+        "Offline ZIP Builder",
+      ],
+      liveUrl: "https://instagram-grid.pages.dev/",
+      localUrl: "../ig_grid/",
+      localTestHost: "ig_grid.test",
+      liveLabel: "Buka Instagram-Grid",
+      repoUrl: "https://github.com/kenthungmusthofa/instagram-grid",
+    },
   ],
 };
 
@@ -241,6 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
   const mediaReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mediaFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const mediaMobileGpu = window.matchMedia("(hover: none), (pointer: coarse), (max-width: 900px)");
 
   // Tahun otomatis pada footer
   const yearEl = document.getElementById("yearNow");
@@ -278,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 2. MESIN TAMPILAN LIQUID GLASS (TEMA, GAYA KACA, ATMOSFER, & GERAK)
   // =========================================================================
   const dukungRefraksi = () => {
+    if (mediaMobileGpu.matches) return false;
     if (typeof CSS === "undefined" || !CSS.supports?.("backdrop-filter", "url(#refraksi)")) {
       return false;
     }
@@ -287,6 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const perangkatLemah = () => {
+    if (mediaMobileGpu.matches) return true;
     const cores = navigator.hardwareConcurrency;
     const mem = navigator.deviceMemory;
     return (typeof cores === "number" && cores <= 4) || (typeof mem === "number" && mem <= 4);
@@ -506,6 +542,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // =========================================================================
   // 4. PROGRES SCROLL, PARALLAX BENTUK REFRAKSI, & INDIKATOR NAV MELUNCUR
+  //    (Bebas layout thrashing: metrik di-cache & di-throttle requestAnimationFrame)
   // =========================================================================
   const scrollProgressEl = document.getElementById("scrollProgress");
   const parallaxLayers = document.querySelectorAll(".parallax-layer");
@@ -517,16 +554,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("mobileNav"),
   ].filter(Boolean);
 
-  const updateScrollState = () => {
+  let cachedMaxScroll = 1;
+  let cachedViewportH = window.innerHeight || 760;
+  let cachedSectionOffsets = [];
+  let lastActiveSecId = null;
+
+  const refreshScrollMetrics = () => {
+    cachedViewportH = window.innerHeight || 760;
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedViewportH);
+    cachedSectionOffsets = trackedSections.map((sec) => ({ id: sec.id, top: sec.offsetTop }));
+  };
+
+  const applyScrollFrame = () => {
     const scrollY = window.scrollY;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+    const ratio = Math.min(1, Math.max(0, scrollY / cachedMaxScroll));
 
     if (scrollProgressEl) {
-      scrollProgressEl.style.width = `${pct.toFixed(1)}%`;
+      scrollProgressEl.style.setProperty("--scroll-p", ratio.toFixed(4));
     }
 
-    if (!mediaReduceMotion.matches && prefs.gerak !== "jeda") {
+    if (mediaFinePointer.matches && !mediaReduceMotion.matches && prefs.gerak !== "jeda") {
       parallaxLayers.forEach((layer) => {
         const depth = parseFloat(layer.dataset.depth || "0");
         layer.style.transform = `translate3d(0, ${(scrollY * depth).toFixed(1)}px, 0)`;
@@ -534,31 +581,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let activeSecId = "";
-    const probeY = scrollY + window.innerHeight * 0.34;
-    trackedSections.forEach((sec) => {
-      if (probeY >= sec.offsetTop) {
-        activeSecId = sec.id;
+    const probeY = scrollY + cachedViewportH * 0.34;
+    for (let i = 0; i < cachedSectionOffsets.length; i++) {
+      if (probeY >= cachedSectionOffsets[i].top) {
+        activeSecId = cachedSectionOffsets[i].id;
       }
-    });
+    }
 
-    navContainers.forEach((nav) => {
-      const links = [...nav.querySelectorAll("a[data-sec]")];
-      const idx = links.findIndex((a) => a.dataset.sec === activeSecId);
-      links.forEach((a, i) => {
-        if (i === idx) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
+    if (activeSecId !== lastActiveSecId) {
+      lastActiveSecId = activeSecId;
+      navContainers.forEach((nav) => {
+        const links = [...nav.querySelectorAll("a[data-sec]")];
+        const idx = links.findIndex((a) => a.dataset.sec === activeSecId);
+        links.forEach((a, i) => {
+          if (i === idx) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+        if (idx >= 0) {
+          nav.style.setProperty("--indeks", String(idx));
+          nav.dataset.aktif = "ya";
+        } else {
+          delete nav.dataset.aktif;
+        }
       });
-      if (idx >= 0) {
-        nav.style.setProperty("--indeks", String(idx));
-        nav.dataset.aktif = "ya";
-      } else {
-        delete nav.dataset.aktif;
-      }
+    }
+  };
+
+  let scrollRaf = 0;
+  const updateScrollState = () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      applyScrollFrame();
     });
   };
 
+  refreshScrollMetrics();
   window.addEventListener("scroll", updateScrollState, { passive: true });
-  window.addEventListener("resize", updateScrollState);
+  window.addEventListener("resize", () => {
+    refreshScrollMetrics();
+    updateScrollState();
+  });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      refreshScrollMetrics();
+    }).observe(document.body);
+  }
 
   // =========================================================================
   // 5. EFEK KETIK PERAN DINAMIS PADA HERO
@@ -672,8 +740,26 @@ document.addEventListener("DOMContentLoaded", () => {
       syncIdCardModeUi();
     };
 
+    let verletRaf = 0;
+    let heroVisible = true;
+    let cachedStageWidth = lanyardStage.getBoundingClientRect().width || 340;
+    let prevAppliedIdR = -1;
+    let prevPathD = "";
+
+    const wakeVerlet = () => {
+      if (!verletRaf && heroVisible && !document.hidden) {
+        verletRaf = requestAnimationFrame(stepVerlet);
+      }
+    };
+
+    const origToggleCardAlter = toggleCardAlterMode;
+    toggleCardAlterMode = (cx, cy) => {
+      origToggleCardAlter?.(cx, cy);
+      wakeVerlet();
+    };
+
     const getAnchor = () => ({
-      x: (lanyardStage.getBoundingClientRect().width || 340) / 2,
+      x: cachedStageWidth / 2,
       y: -26,
     });
 
@@ -719,6 +805,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const recenter = () => {
+      cachedStageWidth = lanyardStage.getBoundingClientRect().width || 340;
       const next = getAnchor();
       const dx = next.x - nodes[0].x;
       const dy = next.y - nodes[0].y;
@@ -730,7 +817,21 @@ document.addEventListener("DOMContentLoaded", () => {
         nodes[i].y += dy;
         nodes[i].oldY += dy;
       }
+      wakeVerlet();
     };
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          heroVisible = Boolean(entries[0]?.isIntersecting);
+          if (heroVisible) wakeVerlet();
+        },
+        { rootMargin: "120px 0px" }
+      ).observe(heroSection);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && heroVisible) wakeVerlet();
+    });
 
     if ("ResizeObserver" in window) {
       new ResizeObserver(recenter).observe(lanyardStage);
@@ -754,6 +855,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const radius = 330;
       if (dist < radius) {
+        wakeVerlet();
         const inf = 1 - dist / radius;
         phys.hoverRotY = clamp(dx / (rect.width * 0.65), -1.3, 1.3) * 24 * inf;
         phys.hoverRotX = -clamp(dy / (rect.height * 0.65), -1.3, 1.3) * 18 * inf;
@@ -786,7 +888,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (idCardPhotoWrap) {
+      if (idCardPhotoWrap) {
       idCardPhotoWrap.addEventListener("pointerenter", (e) => {
         if (phys.isDragging || e.pointerType === "touch") return;
         const pRect = idCardPhotoWrap.getBoundingClientRect();
@@ -798,6 +900,7 @@ document.addEventListener("DOMContentLoaded", () => {
           idLens.tr = 58;
         }
         idLens.hovering = true;
+        wakeVerlet();
       });
 
       idCardPhotoWrap.addEventListener("pointermove", (e) => {
@@ -807,11 +910,13 @@ document.addEventListener("DOMContentLoaded", () => {
         idLens.ty = e.clientY - pRect.top;
         idLens.hovering = true;
         if (!idLens.full) idLens.tr = 58;
+        wakeVerlet();
       });
 
       idCardPhotoWrap.addEventListener("pointerleave", () => {
         idLens.hovering = false;
         if (!idLens.full) idLens.tr = 0;
+        wakeVerlet();
       });
     }
 
@@ -857,6 +962,7 @@ document.addEventListener("DOMContentLoaded", () => {
         idCard.classList.add("dragging");
         idCard.setPointerCapture?.(e.pointerId);
       }
+      wakeVerlet();
     });
 
     window.addEventListener("pointermove", (e) => {
@@ -946,33 +1052,24 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pointerup", releaseCard);
     window.addEventListener("pointercancel", releaseCard);
 
-    // Efek ayunan tali & kilau kaca reaktif saat halaman di-scroll (terutama di layar HP)
+    // Efek ayunan tali ringan saat hero terlihat tanpa memanggil getBoundingClientRect di tiap event scroll
     let lastCardScrollY = window.scrollY;
+    let cardScrollRaf = 0;
     const onCardScroll = () => {
-      const sy = window.scrollY;
-      const dy = sy - lastCardScrollY;
-      lastCardScrollY = sy;
-      if (phys.isDragging || mediaReduceMotion.matches || prefs.gerak === "jeda") return;
+      if (cardScrollRaf) return;
+      cardScrollRaf = requestAnimationFrame(() => {
+        cardScrollRaf = 0;
+        const sy = window.scrollY;
+        const dy = sy - lastCardScrollY;
+        lastCardScrollY = sy;
+        if (!heroVisible || phys.isDragging || mediaReduceMotion.matches || prefs.gerak === "jeda") return;
+        if (Math.abs(dy) < 1.5) return;
 
-      const sRect = lanyardStage.getBoundingClientRect();
-      const vh = window.innerHeight || 760;
-      if (sRect.bottom < -100 || sRect.top > vh + 100) return;
-
-      const tip = nodes[NODE_COUNT - 1];
-      tip.oldY += clamp(dy * 0.12, -4.2, 4.2);
-      tip.oldX -= clamp(dy * 0.08 * Math.cos(sy * 0.014), -3.4, 3.4);
-
-      if (!mediaFinePointer.matches) {
-        const centerOffset = (sRect.top + sRect.height * 0.5 - vh * 0.5) / (vh * 0.55);
-        const clamped = clamp(centerOffset, -1, 1);
-        phys.hoverRotX = clamped * 11;
-        phys.hoverRotY = Math.sin(sy * 0.011) * 10;
-        const gx = clamp(50 + Math.sin(sy * 0.013) * 32, 14, 86);
-        const gy = clamp(48 - clamped * 28, 14, 86);
-        idCard.style.setProperty("--glare-x", `${gx.toFixed(1)}%`);
-        idCard.style.setProperty("--glare-y", `${gy.toFixed(1)}%`);
-        idCard.style.setProperty("--glare-opacity", `${(0.24 + (1 - Math.abs(clamped)) * 0.22).toFixed(2)}`);
-      }
+        const tip = nodes[NODE_COUNT - 1];
+        tip.oldY += clamp(dy * 0.09, -3.2, 3.2);
+        tip.oldX -= clamp(dy * 0.06 * Math.cos(sy * 0.014), -2.4, 2.4);
+        wakeVerlet();
+      });
     };
     window.addEventListener("scroll", onCardScroll, { passive: true });
 
@@ -989,6 +1086,9 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const stepVerlet = (now) => {
+      verletRaf = 0;
+      if (!heroVisible || document.hidden) return;
+
       const a = getAnchor();
       nodes[0].x = a.x;
       nodes[0].y = a.y;
@@ -996,7 +1096,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const tipIdx = NODE_COUNT - 1;
       const prevTipX = nodes[tipIdx].x;
       const prevTipY = nodes[tipIdx].y;
-      const motionPaused = mediaReduceMotion.matches || prefs.gerak === "jeda";
+      const motionPaused = mediaReduceMotion.matches || prefs.gerak === "jeda" || mediaMobileGpu.matches;
 
       for (let i = 1; i < NODE_COUNT; i++) {
         const n = nodes[i];
@@ -1075,26 +1175,45 @@ document.addEventListener("DOMContentLoaded", () => {
       phys.rotX += phys.vRotX;
 
       const d = buildPath();
-      pathBody.setAttribute("d", d);
-      pathShadow?.setAttribute("d", d);
-      pathAccent?.setAttribute("d", d);
+      if (d !== prevPathD) {
+        prevPathD = d;
+        pathBody.setAttribute("d", d);
+        pathShadow?.setAttribute("d", d);
+        pathAccent?.setAttribute("d", d);
+      }
 
       lanyardRig.style.transform = `translate3d(${tip.x.toFixed(2)}px, ${tip.y.toFixed(2)}px, 0) rotateZ(${phys.rotZ.toFixed(2)}deg)`;
       idCard.style.transform = `rotateX(${phys.rotX.toFixed(2)}deg) rotateY(${phys.rotY.toFixed(2)}deg)`;
 
+      let lensActive = false;
       if (idCardPhotoWrap) {
         idLens.x += (idLens.tx - idLens.x) * 0.24;
         idLens.y += (idLens.ty - idLens.y) * 0.24;
         idLens.r += (idLens.tr - idLens.r) * 0.16;
-        idCardPhotoWrap.style.setProperty("--id-mx", `${idLens.x.toFixed(1)}px`);
-        idCardPhotoWrap.style.setProperty("--id-my", `${idLens.y.toFixed(1)}px`);
-        idCardPhotoWrap.style.setProperty("--id-mr", `${Math.max(0, idLens.r).toFixed(1)}px`);
+        const nextR = Math.max(0, idLens.r);
+        if (Math.abs(nextR - prevAppliedIdR) > 0.08 || idLens.hovering) {
+          prevAppliedIdR = nextR;
+          idCardPhotoWrap.style.setProperty("--id-mx", `${idLens.x.toFixed(1)}px`);
+          idCardPhotoWrap.style.setProperty("--id-my", `${idLens.y.toFixed(1)}px`);
+          idCardPhotoWrap.style.setProperty("--id-mr", `${nextR.toFixed(1)}px`);
+        }
+        lensActive = Math.abs(idLens.tr - idLens.r) > 0.15;
       }
 
-      requestAnimationFrame(stepVerlet);
+      const kineticEnergy =
+        Math.abs(tipVx) +
+        Math.abs(tipVy) +
+        Math.abs(phys.vRotX) +
+        Math.abs(phys.vRotY) +
+        Math.abs(phys.vRotZ);
+
+      // Tidurkan loop rAF saat kartu sudah tenang di perangkat mobile/jeda agar 0 beban CPU & baterai
+      if (phys.isDragging || lensActive || !motionPaused || kineticEnergy > 0.025) {
+        verletRaf = requestAnimationFrame(stepVerlet);
+      }
     };
 
-    requestAnimationFrame(stepVerlet);
+    wakeVerlet();
   }
 
   // =========================================================================
@@ -1129,12 +1248,42 @@ document.addEventListener("DOMContentLoaded", () => {
       suppressClickUntil: 0,
     };
 
+    let lensRaf = 0;
+    const animateLens = () => {
+      lensRaf = 0;
+      const dx = lens.tx - lens.x;
+      const dy = lens.ty - lens.y;
+      const dr = lens.tr - lens.r;
+
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15 || Math.abs(dr) > 0.15) {
+        lens.x += dx * 0.24;
+        lens.y += dy * 0.24;
+        lens.r += dr * 0.18;
+        lensStage.style.setProperty("--mx", `${lens.x.toFixed(1)}px`);
+        lensStage.style.setProperty("--my", `${lens.y.toFixed(1)}px`);
+        lensStage.style.setProperty("--mr", `${Math.max(0, lens.r).toFixed(1)}px`);
+        lensRaf = requestAnimationFrame(animateLens);
+      } else {
+        lens.x = lens.tx;
+        lens.y = lens.ty;
+        lens.r = lens.tr;
+        lensStage.style.setProperty("--mx", `${lens.x.toFixed(1)}px`);
+        lensStage.style.setProperty("--my", `${lens.y.toFixed(1)}px`);
+        lensStage.style.setProperty("--mr", `${Math.max(0, lens.r).toFixed(1)}px`);
+      }
+    };
+
+    const wakeLens = () => {
+      if (!lensRaf) lensRaf = requestAnimationFrame(animateLens);
+    };
+
     const setLensTarget = (e, liftForFinger = false) => {
       const rect = lensStage.getBoundingClientRect();
       const rawX = e.clientX - rect.left;
       const rawY = e.clientY - rect.top - (liftForFinger ? 26 : 0);
       lens.tx = clampLens(rawX, 0, rect.width || 340);
       lens.ty = clampLens(rawY, 0, rect.height || 430);
+      wakeLens();
     };
 
     lensStage.addEventListener("pointerenter", (e) => {
@@ -1161,7 +1310,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.pointerType === "touch") return;
       lens.hovering = false;
       lensStage.classList.remove("is-hovering");
-      if (!lens.full) lens.tr = 0;
+      if (!lens.full) {
+        lens.tr = 0;
+        wakeLens();
+      }
     });
 
     const toggleFullLens = (e) => {
@@ -1192,6 +1344,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         lens.tr = lens.hovering ? 116 : 0;
       }
+      wakeLens();
     };
 
     // Interaksi Sentuh (Touch Scrubbing & Tap) khusus perangkat layar sentuh pada kartu foto besar
@@ -1235,6 +1388,7 @@ document.addEventListener("DOMContentLoaded", () => {
             lens.hovering = false;
             lensStage.classList.remove("is-hovering");
             lens.tr = 0;
+            wakeLens();
           }
           return;
         }
@@ -1278,6 +1432,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (!lens.full) {
           lens.tr = 0;
+          wakeLens();
         }
       }
     };
@@ -1326,46 +1481,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     syncLensHints();
     mediaFinePointer.addEventListener?.("change", syncLensHints);
-
-    // Di perangkat sentuh (HP), gerakkan pratinjau lensa secara lembut mengikuti scroll halaman saat tidak sedang disentuh
-    const updateMobileScrollLens = () => {
-      if (
-        mediaFinePointer.matches ||
-        touchLens.active ||
-        lens.full ||
-        mediaReduceMotion.matches ||
-        prefs.gerak === "jeda"
-      ) {
-        return;
-      }
-      const rect = lensStage.getBoundingClientRect();
-      const vh = window.innerHeight || 760;
-      const progress = (vh - rect.top) / (vh + rect.height);
-      if (progress > 0.22 && progress < 0.82) {
-        const t = (progress - 0.22) / 0.6;
-        lens.tx = rect.width * (0.3 + t * 0.44);
-        lens.ty = rect.height * (0.32 + Math.sin(t * Math.PI) * 0.28);
-        lens.tr = Math.sin(t * Math.PI) * 74;
-        lensStage.classList.add("is-hovering");
-      } else {
-        lens.tr = 0;
-        lensStage.classList.remove("is-hovering");
-      }
-    };
-    window.addEventListener("scroll", updateMobileScrollLens, { passive: true });
-
-    const animateLens = () => {
-      lens.x += (lens.tx - lens.x) * 0.22;
-      lens.y += (lens.ty - lens.y) * 0.22;
-      lens.r += (lens.tr - lens.r) * 0.16;
-
-      lensStage.style.setProperty("--mx", `${lens.x.toFixed(1)}px`);
-      lensStage.style.setProperty("--my", `${lens.y.toFixed(1)}px`);
-      lensStage.style.setProperty("--mr", `${Math.max(0, lens.r).toFixed(1)}px`);
-      requestAnimationFrame(animateLens);
-    };
-
-    requestAnimationFrame(animateLens);
   }
 
   // =========================================================================
@@ -2047,6 +2162,30 @@ document.addEventListener("DOMContentLoaded", () => {
       tag: "Karya",
       kw: "detail sang vibecoder prd vibo robot ai 3d soft realism",
       run: () => openProjectModal("sang-vibecoder"),
+    },
+    {
+      icon: "⊞",
+      logoUrl: "./assets/logos/instagram-grid.svg",
+      title: "Buka Aplikasi: Instagram-Grid (Pemotong Grid & Enhance HD)",
+      sub: "Potong 1 foto besar jadi 3, 6, atau 9 bagian profil IG + Enhance HD",
+      tag: "Live App",
+      kw: "instagram grid pemotong foto feed profil 3 6 9 bagian 4:5 1:1 enhance hd upscale zip",
+      run: () =>
+        window.open(
+          resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "instagram-grid")) ||
+            "https://instagram-grid.pages.dev/",
+          "_blank",
+          "noopener,noreferrer"
+        ),
+    },
+    {
+      icon: "◈",
+      logoUrl: "./assets/logos/instagram-grid.svg",
+      title: "Detail Proyek: Instagram-Grid",
+      sub: "Lihat fitur potong grid 3/6/9, jaga resolusi asli, & dua mesin Enhance HD",
+      tag: "Karya",
+      kw: "detail instagram grid pemotong foto feed profil enhance hd",
+      run: () => openProjectModal("instagram-grid"),
     },
     {
       icon: "✦",
@@ -2745,6 +2884,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 "https://sangvibecoder.pages.dev/",
             },
             { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("sang-vibecoder"); } },
+          ],
+        }),
+      },
+      {
+        keywords: ["grid", "potong", "pemotong", "feed", "enhance", "hd", "upscale", "pecah", "instagram-grid"],
+        reply: () => ({
+          text: `Instagram-Grid adalah studio pemotong satu foto besar menjadi 3 (3x1), 6 (3x2), atau 9 (3x3) bagian yang menyambung rapi di halaman profil Instagram (mendukung rasio 4:5 terbaru maupun 1:1). Dilengkapi penjaga resolusi piksel asli, dua mesin Enhance to HD (Smart HD Filter Web Worker & AI Super-Resolution 2x WebGL), serta unduhan .ZIP lengkap dengan urutan unggah anti-terbalik!`,
+          actions: [
+            {
+              label: "Buka Instagram-Grid ↗",
+              href:
+                resolveProjectLiveUrl(PORTFOLIO_CONFIG.additionalProjects.find((p) => p.id === "instagram-grid")) ||
+                "https://instagram-grid.pages.dev/",
+            },
+            { label: "Detail Proyek", onClick: () => { closeAiPanel(); openProjectModal("instagram-grid"); } },
           ],
         }),
       },

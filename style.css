@@ -353,18 +353,20 @@ code, kbd {
   font-weight: 700;
 }
 
-/* Filamen progres scroll di tepi atas layar */
+/* Filamen progres scroll di tepi atas layar (100% GPU composited transform tanpa reflow width) */
 .scroll-filament {
   position: fixed;
   top: 0;
   left: 0;
   height: 2.5px;
-  width: 0%;
+  width: 100%;
   z-index: 90;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--brand-fill) 35%, #ffffff 100%);
   box-shadow: 0 0 14px var(--brand-glow);
-  transition: width 80ms linear;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  will-change: transform;
 }
 
 /* ==========================================================================
@@ -400,7 +402,7 @@ code, kbd {
 .blob {
   width: var(--ukuran, 50vmax);
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, var(--warna), transparent);
+  background: radial-gradient(closest-side, var(--warna) 0%, transparent 72%);
   opacity: 0.9;
 }
 
@@ -429,31 +431,31 @@ code, kbd {
 [data-ringan="ya"] .b5, [data-ringan="ya"] .b6 { display: none; }
 
 @keyframes apung-a {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(7vw, 5vh, 0) scale(1.08); }
-  100% { transform: translate3d(-4vw, 9vh, 0) scale(0.95); }
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6vw, 4vh, 0); }
+  100% { transform: translate3d(-4vw, 8vh, 0); }
 }
 @keyframes apung-b {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-8vw, 6vh, 0) scale(0.94); }
-  100% { transform: translate3d(-3vw, -5vh, 0) scale(1.07); }
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-7vw, 5vh, 0); }
+  100% { transform: translate3d(-3vw, -4vh, 0); }
 }
 @keyframes apung-c {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vw, -7vh, 0) scale(1.05); }
-  100% { transform: translate3d(10vw, 2vh, 0) scale(0.97); }
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(5vw, -6vh, 0); }
+  100% { transform: translate3d(8vw, 2vh, 0); }
 }
 @keyframes apung-d {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(-5vw, 6vh, 0) rotate(40deg); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-5vw, 5vh, 0); }
 }
 @keyframes apung-e {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(6vw, -5vh, 0); }
+  to { transform: translate3d(5vw, -4vh, 0); }
 }
 @keyframes apung-f {
-  from { transform: translate3d(0, 0, 0) rotate(-18deg); }
-  to { transform: translate3d(-6vw, -4vh, 0) rotate(-4deg); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-5vw, -3vh, 0); }
 }
 
 /* ==========================================================================
@@ -546,9 +548,12 @@ code, kbd {
   }
 }
 
-@supports (backdrop-filter: url(#refraksi)) {
-  [data-kaca="clear"][data-refraksi="ya"] .glass {
-    backdrop-filter: url(#refraksi) blur(calc(var(--kaca-blur) * var(--skala-blur))) saturate(var(--kaca-saturasi)) brightness(var(--kaca-terang));
+/* Refraksi SVG feDisplacementMap hanya aktif pada desktop pointer presisi agar GPU HP bebas lag */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  @supports (backdrop-filter: url(#refraksi)) {
+    [data-kaca="clear"][data-refraksi="ya"] .glass {
+      backdrop-filter: url(#refraksi) blur(calc(var(--kaca-blur) * var(--skala-blur))) saturate(var(--kaca-saturasi)) brightness(var(--kaca-terang));
+    }
   }
 }
 
@@ -1543,8 +1548,12 @@ nav[data-aktif="ya"] .nav-indikator {
   position: absolute;
   inset: 0;
   clip-path: circle(var(--id-mr, 0px) at var(--id-mx, 50%) var(--id-my, 50%));
-  will-change: clip-path;
   pointer-events: none;
+}
+
+.id-card:hover .id-photo-alter-layer,
+.id-card.dragging .id-photo-alter-layer {
+  will-change: clip-path;
 }
 
 .id-photo-hint {
@@ -1803,6 +1812,9 @@ nav[data-aktif="ya"] .nav-indikator {
   background: #070d14;
   color: #e6f6fb;
   clip-path: circle(var(--mr, 0px) at var(--mx, 50%) var(--my, 50%));
+}
+
+.lens-stage.is-hovering .lens-blueprint {
   will-change: clip-path;
 }
 
@@ -4241,9 +4253,31 @@ nav[data-aktif="ya"] .nav-indikator {
   transform: translateY(0) scale(1);
 }
 
-@media (max-width: 699px) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
   :root {
-    --skala-blur: 0.7;
+    --skala-blur: 0.55;
+  }
+  .blob,
+  .bentuk,
+  .parallax-layer,
+  .mockup-float-wrap {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .b4,
+  .b5,
+  .b6,
+  .s3,
+  .s5,
+  .s6,
+  .s7 {
+    display: none !important;
+  }
+  /* Hentikan 7 animasi loop SVG + filter drop-shadow pada tombol Kentus AI saat panel tertutup di HP */
+  .ai-launcher:not(.is-thinking) .panda-bot svg,
+  .ai-launcher:not(.is-thinking) .panda-bot svg * {
+    animation: none !important;
+    filter: none !important;
   }
 }
 
